@@ -16,7 +16,7 @@ SC['S07-22'] = (root, c) => {
   const real = c.media.solar_01 && c.media.solar_01.real;
   let upd;
   if (real) { const card = mk('<div class="card" style="left:90px;top:120px;width:1160px;height:800px"></div>', root);
-    const im = mk(`<img src="${c.media.solar_01.url}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`, card); upd = t => { im.style.transform = `scale(${1 + t * .015})`; card.style.opacity = E(t, 0, .6); }; }
+    mk(`<img src="${c.media.solar_01.url}" style="position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55)">`, card); const im = mk(`<img src="${c.media.solar_01.url}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">`, card); upd = t => { im.style.transform = `scale(${1 + t * .015})`; card.style.opacity = E(t, 0, .6); }; }
   else { const R = solarRig(root, { x: 120, y: 330, w: 960, h: 520 }); R.setDust(0); upd = t => { R.setCar(.5 + .45 * Math.sin(t * .9 - 1)); R.setBelt(t); R.vis('panel', E(t, 0, .6)); R.vis('rails', E(t, .5, 1.1)); R.vis('belt', E(t, .8, 1.4)); R.vis('car', E(t, 1.2, 1.8)); }; }
   const col = rcolSolar(root, 'right:80px;width:560px;align-items:center;text-align:center');
   const a = mk('<div class="title" style="font-size:84px;white-space:nowrap">Solar-Guard</div>', col), b = mk('<div class="arbig" style="font-size:46px">تنظيف آلي ذكي للألواح الشمسية</div>', col);
@@ -101,7 +101,7 @@ SC['S07-28'] = (root, c) => videoSlot(c, root, 'solar_app', null, r => { const e
       <div style="padding:60px;display:flex;flex-direction:column;gap:46px;direction:rtl"><div class="bt b1" style="font:700 52px 'Noto Kufi Arabic';padding:34px;border-radius:26px;background:#064e3b;border:3px solid #34d399;text-align:center">تشغيل الحركة ⇄</div><div class="bt b2" style="font:700 52px 'Noto Kufi Arabic';padding:34px;border-radius:26px;background:#0c4a6e;border:3px solid #38bdf8;text-align:center">رش المياه 💧</div></div></div>`, root);
     const b1 = win.querySelector('.b1'), b2 = win.querySelector('.b2'); const cur = mk('<div class="abs" style="font-size:54px;z-index:9">👆</div>', root);
     return t => { const on1 = t > 2.2 && t < 6, on2 = t > 4 && t < 7; fi(win, E(t, 0, .6), 0, 60); b1.style.background = on1 ? '#059669' : '#064e3b'; b2.style.background = on2 ? '#0284c7' : '#0c4a6e';
-      const tgt = t < 3.6 ? [1500, 420] : [1500, 560]; const pos = t < 2 ? [1700, 800] : tgt; cur.style.left = lerp(1700, pos[0], E(t, .8, 2)) + 'px'; cur.style.top = lerp(800, pos[1], E(t, .8, 2)) + 'px'; if (t > 3.4) { cur.style.top = lerp(420, 560, E(t, 3.4, 4)) + 'px'; }
+      const tgt = t < 3.6 ? [1665, 430] : [1665, 570]; const pos = t < 2 ? [1700, 800] : tgt; cur.style.left = lerp(1700, pos[0], E(t, .8, 2)) + 'px'; cur.style.top = lerp(800, pos[1], E(t, .8, 2)) + 'px'; if (t > 3.4) { cur.style.top = lerp(430, 570, E(t, 3.4, 4)) + 'px'; }
       R.setCar(on1 ? pingpong(t - 2.2, 3.4) : 0); R.car.style.opacity = E(t, .4, 1); R.setSpray(t, on1 ? pingpong(t - 2.2, 3.4) : 0, on2); }; })();
 
 // الختام: قبل (مغبر) وبعد (نظيف)
@@ -121,7 +121,13 @@ SC['S07-29'] = (root, c) => {
 SC['S08-36'] = (root, c) => {
   const items = c.media.montage_list || []; const N = Math.max(items.length, 1), per = c.dur / N;
   const ims = items.map(m => mk(`<img src="${m.url}" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;opacity:0">`, root));
-  if (!ims.length) placeholder(root, 160, 140, 1600, 800, 'ضع صور المونتاج هنا', 'shared/montage/01_*.jpg …', 'آثار مصرية + الطلاب + المشروعات الثلاثة');
+  if (!ims.length) { const P = [['Vasco Bot', 'أسرار الطب', '#38bdf8', c.media.vasco_device], ['FlexiDamp', 'هندسة الثبات', '#fbbf24', c.media.flexi_photo], ['Solar-Guard', 'سادة الشمس', '#34d399', c.media.solar_01]];
+    const cards = P.map(([n, a, col, m], i) => { const el = mk(`<div class="card" style="left:${120 + i * 580}px;top:200px;width:520px;height:520px;border-color:${col};background:#0b1222"></div>`, root);
+      if (m && m.url) mk(`<img src="${m.url}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`, el);
+      else { const R = solarRig(el, { x: 30, y: 120, w: 460, h: 280, cols: 6, rows: 3, withBelt: false }); R.setDust(0); }
+      mk(`<div style="position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(5,10,20,.92));text-align:center"><div style="font:800 52px 'Noto Sans';color:#fff">${n}</div><div style="font:600 32px 'Noto Kufi Arabic';color:${col}">${a}</div></div>`, el); return el; });
+    const q = mk('<div class="abs" style="left:0;top:790px;width:1920px;text-align:center;direction:rtl;font:700 60px \'Noto Kufi Arabic\';color:#fde68a;text-shadow:0 0 30px rgba(250,204,21,.45)">من أجداد صنعوا الحضارة… إلى أحفاد يصنعون المستقبل</div>', root);
+    return t => { cards.forEach((e, i) => { fi(e, E(t, .3 + i * .9, 1.2 + i * .9), 60); e.style.transform += ` scale(${1 + .03 * seg(t, 0, 10)})`; }); fi(q, E(t, 4.2, 5.4), 30); }; }
   const vg = mk('<div class="abs" style="inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))"></div>', root);
   return t => ims.forEach((im, i) => { const a = i * per, p = (t - a) / (per + .5); const vis = E(t, a, a + .6) * (1 - E(t, a + per, a + per + .6)); im.style.opacity = i === 0 ? Math.min(1, E(t, 0, .6)) * (1 - E(t, per, per + .6)) : vis;
     const z = 1 + .08 * clamp(p, 0, 1); im.style.transform = `scale(${z}) translate(${(i % 2 ? -1 : 1) * clamp(p, 0, 1) * 18}px,0)`; });

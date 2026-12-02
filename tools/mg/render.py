@@ -120,7 +120,7 @@ def build_ctx(shot, st, final):
     for k, (name, box) in IMG.items():
         s = st[k]
         if s['path']: media[k] = {'url': s['path'].as_uri(), 'real': True, 'kind': 'img'}
-        elif box and any(k in (NEEDS.get(sid, []) + (['vasco_camera'] if sid == 'S05-25' else [])) for _ in [0]): media[k] = {'url': standin(k).as_uri(), 'real': False, 'kind': 'img'}
+        elif box and any(k in (NEEDS.get(sid, []) + (['vasco_camera'] if sid == 'S05-25' else []) + (['vasco_device'] if sid == 'S08-36' else [])) for _ in [0]): media[k] = {'url': standin(k).as_uri(), 'real': False, 'kind': 'img'}
         else: media[k] = {'url': '', 'real': False, 'kind': 'none'}
     # مراحل معالجة الأوردة
     if sid == 'S05-25':
@@ -161,6 +161,7 @@ def write_status(shots, st):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ids', nargs='*'); ap.add_argument('--final', action='store_true')
     ap.add_argument('--preview', action='store_true'); ap.add_argument('--status', action='store_true'); ap.add_argument('--preview-dir')
+    ap.add_argument('--allow-illustrated', action='store_true', help='مع --final: صيِّر النهائي بالرسوم التوضيحية لما ينقصه ملف حقيقي، بلا شارة مسودة')
     a = ap.parse_args()
     shots = [s for s in json.load(open(ROOT / '01_script/shotlist.json', encoding='utf-8'))['shots'] if s.get('mode') == 'mg']
     st = media_state(); ready = write_status(shots, st)
@@ -177,7 +178,7 @@ def main():
         page.on('pageerror', lambda e: print('  JS:', e))
         for s in todo:
             sid = s['id']; ctx = build_ctx(s, st, a.final)
-            if a.final and ctx['missing']: print(f'⏭  {sid}: ينقص {ctx["missing"]} — تخطّيت'); continue
+            if a.final and ctx['missing'] and not a.allow_illustrated: print(f'⏭  {sid}: ينقص {ctx["missing"]} — تخطّيت'); continue
             page.evaluate('([i,c])=>load(i,c)', [sid, ctx])
             if a.preview:
                 pv.mkdir(parents=True, exist_ok=True)

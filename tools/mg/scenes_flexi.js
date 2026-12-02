@@ -53,7 +53,8 @@ SC['S06-30'] = (root, c) => {
   const m = c.media.flexi_demo, g = c.media.flexi_graph;
   const card = mk('<div class="card" style="left:70px;top:150px;width:960px;height:720px;border-color:#fbbf24"></div>', root);
   let frame = null; if (m && m.kind === 'frames') frame = frameImg(card, m, 'left:0;top:0;width:100%;height:100%;object-fit:cover');
-  else placeholder(card, 20, 20, 920, 680, 'ضع هنا فيديو تشغيل النموذج', 'flexidamp_demo.mp4', 'يُصوَّر بالموبايل');
+  let shake = null; if (!frame) { const ph = c.media.flexi_photo; const im = mk(`<img src="${ph.url}" style="position:absolute;left:-60px;top:-40px;width:1080px;height:864px;object-fit:cover">`, card);
+    shake = t => { const a = t < 3.6 ? 1 : lerp(1, .18, EIO(t, 3.6, 4.6)); im.style.transform = `translate(${(Math.sin(t * 47) * 7 + Math.sin(t * 31) * 4) * a}px,${(Math.sin(t * 53) * 9) * a}px)`; }; }
   const gp = mk('<div class="abs" style="left:1080px;top:150px;width:770px;height:720px;border-radius:30px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)"></div>', root);
   let wv = null, lb = null, la = null;
   if (g && g.real) mk(`<img src="${g.url}" style="position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;border-radius:18px">`, gp);
@@ -65,6 +66,7 @@ SC['S06-30'] = (root, c) => {
     if (wv) { const before = t < 3.6, e = E(t, .6, 1.2);
       lb.textContent = before ? 'قبل تشغيل النظام' : 'بعد تشغيل النظام'; lb.style.color = before ? '#ef4444' : '#22c55e'; fi(lb, e, 10);
       wv.set(t, before ? 1 : lerp(1, .26, EIO(t, 3.6, 4.6)), 2.4, e); wv.box.querySelector('path').setAttribute('stroke', before ? '#ef4444' : '#22c55e'); }
+    if (shake) shake(t);
     if (frame) await frame(t); };
 };
 

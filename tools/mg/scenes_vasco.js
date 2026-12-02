@@ -34,8 +34,8 @@ SC['S05-22'] = (root, c) => {
   // شريط الصورة الناتجة (الأوردة داكنة)
   const sx = X0 + 40, sw = X1 - X0 - 80;
   const strip = mk(`<div class="abs" style="left:${sx}px;top:960px;width:${sw}px;height:56px;border-radius:14px;overflow:hidden;opacity:0;background:linear-gradient(90deg,${(() => { let g = ['#fca5a5 0%']; veins.forEach(v => { const u = (v - sx) / sw * 100; g.push(`#fca5a5 ${(u - 5).toFixed(1)}%`, `#2b0a10 ${(u - 2.6).toFixed(1)}%`, `#2b0a10 ${(u + 2.6).toFixed(1)}%`, `#fca5a5 ${(u + 5).toFixed(1)}%`); }); g.push('#fca5a5 100%'); return g.join(','); })()})"></div>`, root);
-  const cap = mk('<div class="abs" style="left:1270px;top:945px;width:300px;font:600 32px \'Noto Kufi Arabic\';direction:rtl;color:#e2e8f0;opacity:0">الصورة: أوردة داكنة</div>', root);
-  const lab1 = mk('<div class="tag" style="left:990px;top:176px;opacity:0;border-color:#ef4444">أشعة تحت حمراء قريبة</div>', root);
+  const cap = mk('<div class="abs" style="left:1270px;top:955px;white-space:nowrap;font:600 32px \'Noto Kufi Arabic\';direction:rtl;color:#e2e8f0;opacity:0">الصورة: أوردة داكنة</div>', root);
+  const lab1 = mk('<div class="tag" style="left:450px;top:70px;opacity:0;border-color:#ef4444">أشعة تحت حمراء قريبة</div>', root);
   const lab2 = mk('<div class="tag" style="left:560px;top:850px;opacity:0;border-color:#fbbf24;color:#fde68a">الدم يمتصها أكثر</div>', root);
   const col = rcol(root, 'top:-250px'); const ch = chip(col, 'Near Infrared — NIR', 'الأشعة تحت الحمراء القريبة'); const ch2 = chip(col, '', 'تمتصها الأوردة أكثر من الأنسجة المحيطة', 'dim');
   return t => {
@@ -111,6 +111,41 @@ SC['S05-26'] = (root, c) => {
   };
 };
 
+
+// عرض حي توضيحي (عند غياب الفيديو الحقيقي): الجهاز يمسح الذراع فتظهر الأوردة تحته وعلى شاشته
+const VEINS = ['M60 210 C 260 190, 420 150, 640 160 S 1000 120, 1180 90', 'M300 196 C 380 140, 430 100, 520 60', 'M640 160 C 720 200, 820 250, 980 260 S 1120 250, 1180 270',
+  'M820 140 C 880 100, 940 70, 1040 40', 'M150 205 C 230 240, 300 280, 420 300', 'M980 260 C 1030 300, 1080 320, 1180 330'];
+function vascoIllu(root, mode) {
+  const AX = 90, AY = 520, AW = 1180, AH = 400;
+  const s = svgRoot(1920, 1080, root);
+  const vp = (st, w, op, extra = '') => VEINS.map(d => `<path d="${d}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" opacity="${op}" ${extra}/>`).join('');
+  sv(`<defs><linearGradient id="arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c9a5"/><stop offset=".55" stop-color="#dba07c"/><stop offset="1" stop-color="#b9785a"/></linearGradient>
+    <radialGradient id="nir"><stop offset="0" stop-color="#a78bfa" stop-opacity=".75"/><stop offset=".6" stop-color="#7c3aed" stop-opacity=".25"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <clipPath id="lens"><circle id="lensC" cx="0" cy="0" r="170"/></clipPath><filter id="gl"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <g transform="translate(${AX},${AY})"><rect width="${AW}" height="${AH}" rx="200" fill="url(#arm)"/>${vp('#7a4a5a', 16, .18)}
+    <g clip-path="url(#lens)"><ellipse id="glowE" cx="0" cy="0" rx="230" ry="190" fill="url(#nir)"/>${vp('#38bdf8', 22, .5, 'filter="url(#gl)"')}${vp('#7dd3fc', 11, 1)}</g></g>`, s);
+  const lensC = s.querySelector('#lensC'), glowE = s.querySelector('#glowE');
+  const dev = mk(`<div class="abs" style="width:300px;height:250px;z-index:5"><div style="position:absolute;inset:0;border-radius:44px;background:linear-gradient(160deg,#f8fafc,#cbd5e1);box-shadow:0 40px 70px rgba(0,0,0,.55)"></div>
+    <div style="position:absolute;left:24px;top:22px;right:24px;height:130px;border-radius:24px;background:#0b1530;border:5px solid #1e3a8a;overflow:hidden"><svg viewBox="0 0 1180 400" style="width:100%;height:100%" preserveAspectRatio="xMidYMid slice">${vp('#38bdf8', 26, 1)}</svg></div>
+    <div style="position:absolute;left:90px;bottom:-26px;width:120px;height:44px;border-radius:0 0 30px 30px;background:#1e293b;box-shadow:0 18px 40px rgba(167,139,250,.9)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;font:800 30px 'Noto Sans';color:#1e3a8a">Vasco Bot</div></div>`, root);
+  // شاشة كبيرة تعرض الخريطة
+  const scr = mk(`<div class="card" style="left:1330px;top:250px;width:520px;height:420px;background:#0b1530;border-color:#38bdf8"></div>`, root);
+  const ss = svgRoot(520, 420, scr); const map = sv(`<g transform="translate(-20,40) scale(.47)">${vp('#38bdf8', 30, .45, 'filter="url(#gl)"')}${vp('#bae6fd', 13, 1)}</g>`, ss);
+  const wipe = mk('<div style="position:absolute;inset:0;background:#0b1530"></div>', scr);
+  const lab = mk('<div class="tag" style="left:1330px;top:180px;font-size:32px;border-color:#38bdf8;background:rgba(10,16,32,.75)">شاشة الجهاز</div>', root);
+  const vf = mk('<div class="abs" style="left:1330px;top:700px;width:520px;display:flex;align-items:center;justify-content:center;gap:16px;direction:rtl;font:700 40px \'Noto Kufi Arabic\';color:#bbf7d0"><span style="color:#22c55e;font-size:52px">✓</span>الأوردة ظاهرة</div>', root);
+  const cap = mk('<div class="abs" style="left:110px;top:950px;font:600 32px \'Noto Kufi Arabic\';color:#cbd5e1;direction:rtl">أوردة لا تراها العين… يكشفها الجهاز</div>', root);
+  return t => {
+    let u; if (mode === 'a') u = clamp(.05 + .9 * EIO(t, .6, 7.2)); else u = .5 + .06 * Math.sin(t * .8);
+    const cx = 80 + u * (AW - 160), cy = 210; lensC.setAttribute('cx', cx); lensC.setAttribute('cy', cy); glowE.setAttribute('cx', cx); glowE.setAttribute('cy', cy);
+    lensC.setAttribute('r', mode === 'a' ? 170 : lerp(170, 420, EIO(t, 1, 3.5)));
+    dev.style.left = (AX + cx - 150) + 'px'; dev.style.top = (AY - 300 + Math.sin(t * 2.2) * 6) + 'px'; dev.style.opacity = E(t, 0, .5);
+    wipe.style.transform = `translateX(${-520 * (mode === 'a' ? u : 1)}px)`; fi(scr, E(t, .3, .9), 0, 40); fi(lab, E(t, .5, 1.1), 10);
+    fi(vf, mode === 'a' ? E(t, 6.6, 7.2) : 0, 14); fi(cap, mode === 'a' ? E(t, 1.2, 1.9) : 0, 14);
+  };
+}
+
 // العرض الحي (فيديو حقيقي) — مشترك بين S05-30 و S05-31
 function liveDemo(key, fileHint, tagText, doneAt) {
   return (root, c) => {
@@ -118,7 +153,9 @@ function liveDemo(key, fileHint, tagText, doneAt) {
     let frame = null, ph = null;
     const card = mk(`<div class="card" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border-color:#38bdf8"></div>`, root);
     if (m && m.kind === 'frames') frame = frameImg(card, m, 'left:0;top:0;width:100%;height:100%;object-fit:cover');
-    else ph = placeholder(root, X + 40, Y + 40, W - 80, H - 80, 'ضع هنا فيديو العرض الحي', fileHint, 'يُصوَّر بالموبايل ويوضع في shared/projects/');
+    else { card.remove(); const ill = vascoIllu(root, key.endsWith('_a') ? 'a' : 'b'); const tag = mk(`<div class="tag" style="left:110px;top:110px;font-size:34px;border-color:#38bdf8;background:rgba(10,16,32,.7)">${tagText}</div>`, root);
+      let ok = null; if (doneAt) ok = mk('<div class="abs" style="left:1350px;top:700px;display:flex;align-items:center;gap:20px;background:rgba(5,46,22,.88);border:3px solid #22c55e;border-radius:26px;padding:16px 30px;direction:rtl;font:700 44px \'Noto Kufi Arabic\'"><span style="color:#22c55e;font-size:56px">✓</span>تم تحديد الوريد</div>', root);
+      return t => { ill(t); fi(tag, E(t, .3, .9), 10); if (ok) fi(ok, E(t, doneAt, doneAt + .6), 20, -30); }; }
     const tag = mk(`<div class="tag" style="right:130px;top:130px;font-size:34px;border-color:#38bdf8;background:rgba(10,16,32,.7)">${tagText}</div>`, root);
     let ok = null; if (doneAt) { ok = mk('<div class="abs" style="left:170px;top:760px;display:flex;align-items:center;gap:20px;background:rgba(5,46,22,.88);border:3px solid #22c55e;border-radius:26px;padding:20px 34px;direction:rtl;font:700 46px \'Noto Kufi Arabic\'"><span style="color:#22c55e;font-size:60px">✓</span>تم تحديد الوريد</div>', root); }
     return async t => { card.style.opacity = E(t, 0, .4); fi(tag, E(t, .3, .9), 10); if (ok) fi(ok, E(t, doneAt, doneAt + .6), 20, -30); if (frame) await frame(t); };
