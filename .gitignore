@@ -3,3 +3,7 @@ __pycache__/
 
 tools/mg/.cache/
 03_assets/mg_draft/
+05_edit/_seg*/
+05_edit/program*.mp4
+05_edit/final*.mp4
+05_edit/inventory.csv
