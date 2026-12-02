@@ -171,7 +171,8 @@ def main():
     out_dir = ROOT / ('03_assets/clips' if a.final else '03_assets/mg_draft'); out_dir.mkdir(parents=True, exist_ok=True)
     pv = Path(a.preview_dir) if a.preview_dir else out_dir / 'preview'
     with sync_playwright() as pw:
-        br = pw.chromium.launch(executable_path='/usr/bin/chromium' if Path('/usr/bin/chromium').exists() else None, args=['--allow-file-access-from-files', '--force-device-scale-factor=1'])
+        exe = next((str(x) for x in (Path('/usr/bin/chromium'), Path('/opt/pw-browsers/chromium')) if x.exists()), None)
+        br = pw.chromium.launch(executable_path=exe, args=['--allow-file-access-from-files', '--force-device-scale-factor=1'])
         page = br.new_page(viewport={'width': 1920, 'height': 1080}); page.goto((Path(__file__).parent / 'stage.html').as_uri())
         page.on('pageerror', lambda e: print('  JS:', e))
         for s in todo:

@@ -1,8 +1,16 @@
 # الموشن جرافيك — مساحات المشروعات
 
+> **خطة التنفيذ الكاملة (الجدول، والأدوار، وبطاقات التصوير، وخطة الطوارئ): [PLAN.md](PLAN.md)** · بطاقات الفرق: [`cards/`](cards/)
+
 هذه اللقطات **لا تُنفَّذ في فلو**؛ تُصنع بالمصيِّر الجاهز `tools/mg/render.py` (صفحات HTML متحركة ← Chromium ← ffmpeg). مكانها في الخط الزمني محجوز بالمدة المكتوبة، وصوتها هو صوت الطلاب المسجل (`04_audio/vo/<ID>.wav` يُدمج تلقائيًا إن وُجد).
 
 ## التشغيل
+
+المتطلبات (مرة واحدة على أي جهاز):
+```bash
+pip install playwright opencv-python-headless Pillow
+sudo apt-get install -y ffmpeg fonts-noto-core   # خط Noto Kufi Arabic
+```
 
 ```bash
 python3 tools/mg/render.py            # مسودات لكل المساحات ← 03_assets/mg_draft/
