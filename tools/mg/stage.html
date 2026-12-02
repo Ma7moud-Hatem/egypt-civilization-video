@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<style>
+:root{--acc:#38bdf8;--bg:#0a1020}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:'Noto Kufi Arabic','Noto Sans Arabic','Noto Sans',sans-serif;color:#f1f5f9}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.abs{position:absolute}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(900px 700px at var(--gx,30%) var(--gy,40%),color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),
+  radial-gradient(1200px 900px at 90% 100%,rgba(250,204,21,.07),transparent 70%),var(--bg)}
+.grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px);background-size:48px 48px}
+.card{position:absolute;overflow:hidden;border-radius:36px;border:2px solid rgba(255,255,255,.14);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.cam img,.cam svg{position:absolute;left:0;top:0}
+.rcol .tag{position:static;align-self:flex-end}
+.rcol{position:absolute;right:70px;top:0;width:520px;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:26px;direction:rtl;text-align:right}
+.chip{background:rgba(255,255,255,.07);border:2px solid var(--acc);border-radius:28px;padding:22px 34px}
+.chip .en{font:700 54px 'Noto Sans',sans-serif;color:#fff;direction:ltr;text-align:left;line-height:1.15}
+.chip .ar{font:500 38px 'Noto Kufi Arabic',sans-serif;color:#cbd5e1;margin-top:8px;line-height:1.5}
+.chip.dim{border-color:rgba(255,255,255,.18)}
+.title{font:800 130px 'Noto Sans',sans-serif;letter-spacing:-2px;color:#fff;direction:ltr}
+.sub{font:600 50px 'Noto Sans',sans-serif;color:var(--acc);direction:ltr}
+.arbig{font:600 54px 'Noto Kufi Arabic',sans-serif;color:#e2e8f0;direction:rtl;line-height:1.6}
+.tag{position:absolute;font:600 30px 'Noto Kufi Arabic',sans-serif;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);direction:rtl;white-space:nowrap}
+.wbox{position:absolute;border-radius:22px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.16);overflow:hidden}
+.wbox svg{position:absolute;left:0;top:0}
+.wlab{position:absolute;right:18px;top:10px;font:600 28px 'Noto Kufi Arabic';color:#e2e8f0;direction:rtl}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:50}
+#draft{position:absolute;left:24px;bottom:18px;z-index:60;font:600 24px 'Noto Kufi Arabic',sans-serif;color:#fde68a;background:rgba(120,53,15,.78);border:1.5px solid #f59e0b;border-radius:14px;padding:8px 18px;direction:rtl;max-width:1500px}
+.ph{position:absolute;border:4px dashed color-mix(in srgb,var(--acc) 80%,white);border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.04);text-align:center;direction:rtl}
+.ph b{font:700 52px 'Noto Kufi Arabic';color:#fff}.ph span{font:500 34px 'Noto Kufi Arabic';color:#cbd5e1}.ph code{font:600 36px 'Noto Sans';color:var(--acc);direction:ltr}
+</style></head>
+<body><div id="stage"><div id="fade"></div></div>
+<script src="core.js"></script>
+<script src="scenes_vasco.js"></script>
+<script src="scenes_flexi.js"></script>
+<script src="scenes_solar.js"></script>
+</body></html>

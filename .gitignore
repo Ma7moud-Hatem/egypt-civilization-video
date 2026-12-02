@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+tools/mg/.cache/
+03_assets/mg_draft/
