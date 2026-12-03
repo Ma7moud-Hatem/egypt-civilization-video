@@ -2,7 +2,7 @@
 
 خطة الفيديو كاملة: ٨ مشاهد، ٢١٦ لقطة، نحو ٢٩ دقيقة — موزعة على ٨ منفذين.
 
-**ابدأ من [`production/README.md`](production/README.md).**
+**ابدأ من [`CLAUDE.md`](CLAUDE.md)** (دليل المشروع كله)، وللمونتاج النهائي: [`production/EDIT/RUN.md`](production/EDIT/RUN.md). خطة الإنتاج: [`production/README.md`](production/README.md).
 
 ## المجلدات
 
@@ -12,19 +12,27 @@
 | `02_prompts/` | الشخصيات، الخلفيات، وبرومبتات المشاهد ١–٨ |
 | `03_assets/` | `manifest.csv` لتتبع اللقطات + مجلدات الصور والمقاطع |
 | `04_audio/` | التعليق الصوتي والموسيقى والمؤثرات |
-| `05_edit/` | المونتاج والنسخة النهائية |
+| `05_edit/` | البطاقات المتحركة `cards/` والعناوين `overlays/`؛ والنسخة النهائية تُصدَّر هنا |
 | `production/` | مجلد لكل منفذ (P1–P8)، التسجيل الصوتي، الموشن جرافيك |
 | `shared/` | الشخصيات والخلفيات والمراجع الحقيقية وصور المشروعات |
-| `claude-skills/` | مهارات Claude Code الأربع للمشروع |
+| `claude-skills/` | مهارات Claude Code الخمس للمشروع (التخطيط، البرومبتات، الأصول، التجميع، المونتاج الآلي) |
 | `source/` | المسرحية الأصلية (PDF ونص)، ووصف المشروعات `PROJECTS.md` |
-| `tools/` | `story.py` (السيناريو كبيانات) و`build.py` (يولّد كل الملفات: `python3 tools/build.py`) |
+| `tools/` | `story.py` (السيناريو كبيانات)، `build.py` (يولّد كل الملفات)، `mg/` (الموشن جرافيك)، `edit/` (المونتاج الآلي) |
+| `king_shots/` | ٨٨ لقطة للملك بشكله الجديد (تمثال ذهبي) |
 
-## على جهاز جديد
+## على جهاز جديد (ويندوز)
 
 ```bash
-gh repo clone asaadzx/egypt-civilization-video
-cd egypt-civilization-video
-mkdir -p ~/.claude/skills && cp -r claude-skills/egypt-video-* ~/.claude/skills/
+git clone -b claude/wonderful-shannon-gn1myb https://github.com/Ma7moud-Hatem/egypt-civilization-video.git
 ```
-
-ثم افتح المجلد في Claude Code وأكمل من حيث توقفت.
+```bash
+cd egypt-civilization-video
+```
+```bash
+powershell -ExecutionPolicy Bypass -File tools\setup_windows.ps1
+```
+```bash
+xcopy /E /I /Y claude-skills %USERPROFILE%\.claude\skills
+```
+ثم افتح المجلد في Claude Code (تطبيق Claude ← Code) واطلب: «اعمل المونتاج من مجلد `C:\Users\kosen\Desktop\ai video`».
+لو المستودع موجود عندك بالفعل: `git fetch origin` ثم `git checkout claude/wonderful-shannon-gn1myb` ثم `git pull`.

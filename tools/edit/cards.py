@@ -20,6 +20,10 @@ LOGO = ROOT / 'claude-skills/egypt-video-assembly/assets/ejkosen-logo.png'
 AR = '٠١٢٣٤٥٦٧٨٩'
 
 PAGE = r'''<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Noto Kufi Arabic';src:url('../../shared/fonts/NotoKufiArabic-Regular.ttf');font-weight:100 550}
+@font-face{font-family:'Noto Kufi Arabic';src:url('../../shared/fonts/NotoKufiArabic-Bold.ttf');font-weight:551 900}
+@font-face{font-family:'Noto Sans';src:url('../../shared/fonts/NotoSans-Regular.ttf');font-weight:100 550}
+@font-face{font-family:'Noto Sans';src:url('../../shared/fonts/NotoSans-Bold.ttf');font-weight:551 900}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
 #s{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:'Noto Kufi Arabic','Noto Naskh Arabic',sans-serif;color:#fff}
