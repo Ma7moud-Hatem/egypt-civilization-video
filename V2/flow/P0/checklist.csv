@@ -1,0 +1,5 @@
+id,type,speaker,words,setup_or_start,flow_seconds,status,best_take,notes
+SET_A-M,setup,,,BG-04,,todo,,
+SET_B-M,setup,,,BG-05,,todo,,
+SET_B2-M,setup,,,BG-05E,,todo,,
+SET_D-M5,setup,,,BG-08E,,todo,,
