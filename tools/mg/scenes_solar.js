@@ -15,8 +15,8 @@ function videoSlot(c, root, key, fallback, chipsFn) {
 SC['S07-22'] = (root, c) => {
   const real = c.media.solar_01 && c.media.solar_01.real;
   let upd;
-  if (real) { const card = mk('<div class="card" style="left:90px;top:120px;width:1160px;height:800px"></div>', root);
-    const im = mk(`<img src="${c.media.solar_01.url}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`, card); upd = t => { im.style.transform = `scale(${1 + t * .015})`; card.style.opacity = E(t, 0, .6); }; }
+  if (real) { const card = mk('<div class="card" style="left:110px;top:90px;width:900px;height:900px"></div>', root);
+    const im = mk(`<img src="${c.media.solar_01.url}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff">`, card); upd = t => { im.style.transform = `scale(${1 + t * .015})`; card.style.opacity = E(t, 0, .6); }; }
   else { const R = solarRig(root, { x: 120, y: 330, w: 960, h: 520 }); R.setDust(0); upd = t => { R.setCar(.5 + .45 * Math.sin(t * .9 - 1)); R.setBelt(t); R.vis('panel', E(t, 0, .6)); R.vis('rails', E(t, .5, 1.1)); R.vis('belt', E(t, .8, 1.4)); R.vis('car', E(t, 1.2, 1.8)); }; }
   const col = rcolSolar(root, 'right:80px;width:560px;align-items:center;text-align:center');
   const a = mk('<div class="title" style="font-size:84px;white-space:nowrap">Solar-Guard</div>', col), b = mk('<div class="arbig" style="font-size:46px">تنظيف آلي ذكي للألواح الشمسية</div>', col);
