@@ -1,0 +1,72 @@
+P6 — المشهد ٨ (١): الدعوة · العجلات الحربية · الوصول للمعهد · البهو
+========================================
+
+افتح GUIDE_P6.html على الكمبيوتر (فيه زرار نسخ لكل برومبت). الملف ده نسخة نصية لنفس الدليل.
+
+القواعد:
+1. كل لقطة كلام مدتها ٨ ثواني — اضبطها من إعدادات فلو (البرومبت لوحده مش كفاية).
+2. انسخ البرومبت كامل زي ما هو. ممنوع تغيّر ولا حرف في الحوار.
+3. ولّد ٤ نسخ واسمعها بسماعة: الجملة كاملة؟ النطق صح؟ مفيش كلمة متكررة؟ الشخص الصح بس هو اللي بيتكلم؟
+4. الكبير (الدكتور/الملك) دايمًا شمال الكادر والطلاب يمين الكادر بالترتيب: خديجة، روضة، مريم، رقية، فاطمة، أنس.
+5. لو فلو رفض البرومبت لأنه طويل: امسح أوصاف الناس الساكتين بس. ممنوع تمسح وصف الملك أو الحوار أو فقرات الصوت والمدة.
+6. لو النسخ الـ٤ فشلوا: ولّد ٤ تانيين. لو فشلوا تاني: جرّب «بديل Ingredients» المكتوب تحت اللقطة.
+7. سمّي الملف برقم اللقطة بالظبط (S5-07.mp4) وحطه في 4_DELIVER_HERE/clips. نسخة تانية كويسة: S5-07_t2.mp4.
+8. علّم ✓ على اللقطة هنا لما تخلص — الصفحة بتفتكر شغلك على نفس الجهاز.
+
+ملفات هاتها من زمايلك:
+  - CH_king.png  ←  ../P0/4_DELIVER_HERE/characters/CH_king.png
+  - CH_rawda.png  ←  ../P0/4_DELIVER_HERE/characters/CH_rawda.png
+  - CH_anas.png  ←  ../P0/4_DELIVER_HERE/characters/CH_anas.png
+  - CH_engineer.png  ←  ../P0/4_DELIVER_HERE/characters/CH_engineer.png
+  - CH_khadija.png  ←  ../P0/4_DELIVER_HERE/characters/CH_khadija.png
+  - CH_mariam.png  ←  ../P0/4_DELIVER_HERE/characters/CH_mariam.png
+  - CH_ruqaya.png  ←  ../P0/4_DELIVER_HERE/characters/CH_ruqaya.png
+  - CH_fatma.png  ←  ../P0/4_DELIVER_HERE/characters/CH_fatma.png
+  - BG-16.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-16.png
+  - BG-17.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-17.png
+  - BG-18.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-18.png
+  - BG-19.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-19.png
+  - SET_D-KG.png  ←  ../P4/4_DELIVER_HERE/setups/SET_D-KG.png
+
+صور الإعداد (جيمني) — البرومبت في 1_gemini_setups/:
+  ■ SET_F-BOARD.png  — ارفع بالترتيب: BG-16.png ، CH_king.png ، CH_rawda.png ، CH_anas.png ، CH_engineer.png ، CH_khadija.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_F-KG.png  — ارفع بالترتيب: SET_F-BOARD.png ، BG-17.png ، CH_king.png ، CH_rawda.png
+  ■ SET_F-RW+AN.png  — ارفع بالترتيب: SET_F-BOARD.png ، BG-17.png ، CH_rawda.png ، CH_anas.png
+  ■ SET_G-EXT-M.png  — ارفع بالترتيب: BG-18.png ، CH_king.png ، CH_rawda.png ، CH_anas.png ، CH_engineer.png ، CH_khadija.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_G-EXT-RQ.png  — ارفع بالترتيب: SET_G-EXT-M.png ، CH_ruqaya.png
+  ■ SET_G-LOBBY.png  — ارفع بالترتيب: BG-19.png ، CH_king.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_G-KG.png  — ارفع بالترتيب: SET_G-LOBBY.png ، CH_king.png
+  ■ SET_G-KH.png  — ارفع بالترتيب: SET_G-LOBBY.png ، CH_khadija.png
+
+اللقطات (فلو) — البرومبت في 2_flow_shots/:
+  ■ S8-01  [8 ثواني · Frames to Video]  بداية: SET_D-KG.png
+      الملك: «قَبِلْتُ دَعْوَتَكُمْ! هَيَّا إِلَى عَجَلَتِي الْحَرْبِيَّةِ!»
+  ■ S8-02  [6 ثواني · Frames to Video]  بداية: SET_F-BOARD.png
+  ■ S8-03  [6 ثواني · Frames to Video]  بداية: BG-17.png
+  ■ S8-04  [8 ثواني · Frames to Video]  بداية: SET_F-KG.png
+      الملك: «قُولُوا لِي: أَيْنَ يَقَعُ مَعْهَدُكُمْ فِي أَرْضِ مِصْرَ؟»
+  ■ S8-05  [8 ثواني · Frames to Video]  بداية: SET_F-RW+AN.png
+      روضة: «فِي مُحَافَظَةِ الشَّرْقِيَّةِ الْعَرِيقَةِ، الَّتِي شَهِدَتْ إِحْدَى مَعَارِكِ التَّحْرِيرِ حِينَ طَرَدَ الْمَلِكُ أَحْمُسُ الْهِكْسُوسَ!»
+  ■ S8-06  [6 ثواني · Text to Video]
+  ■ S8-07  [8 ثواني · Frames to Video]  بداية: SET_F-KG.png
+      الملك: «جَدِّي أَحْمُسُ! إِنَّهَا أَرْضُ الْأَبْطَالِ!»
+  ■ S8-08  [8 ثواني · Frames to Video]  بداية: SET_F-RW+AN.png
+      أنس: «وَمَعْهَدُنَا فِي مَدِينَةِ الْعَاشِرِ مِنْ رَمَضَانَ، حَيْثُ يَتَطَوَّرُ التَّعْلِيمُ، وَسَيَمُرُّ بِجِوَارِهِ الْقِطَارُ الْكَهْرَبَائِيُّ الْخَفِيفُ!»
+  ■ S8-09  [6 ثواني · Frames to Video]  بداية: BG-17.png
+  ■ S8-10  [8 ثواني · Frames to Video]  بداية: SET_F-KG.png
+      الملك: «عَرَبَةٌ طَوِيلَةٌ تَجْرِي بِلَا خُيُولٍ!»
+  ■ S8-11  [6 ثواني · Frames to Video]  بداية: SET_G-EXT-M.png
+  ■ S8-12  [8 ثواني · Frames to Video]  بداية: SET_G-EXT-RQ.png
+      رقية: «لَقَدْ وَصَلْنَا يَا جَلَالَةَ الْمَلِكِ! هَذَا هُوَ مَعْهَدُنَا!»
+  ■ S8-13  [6 ثواني · Frames to Video]  بداية: SET_G-LOBBY.png
+  ■ S8-14  [8 ثواني · Frames to Video]  بداية: SET_G-KG.png
+      الملك: «وَمَا إِمْكَانَاتُ مَعْهَدِكُمْ يَا أَبْنَائِي؟»
+  ■ S8-15  [8 ثواني · Frames to Video]  بداية: SET_G-KH.png
+      خديجة: «أُنْشِئَ لِيُخَرِّجَ شَبَابًا مُتَخَصِّصِينَ فِي الذَّكَاءِ الِاصْطِنَاعِيِّ وَعُلُومِ الْحَاسِبِ، وَالرُّوبُوتَاتِ وَالْمِيكَاتْرُونِكْس،»
+  ■ S8-16  [8 ثواني · Frames to Video]  بداية: S8-15_last.png
+      خديجة: «وَالطَّاقَةِ الْخَضْرَاءِ وَالْإِلِكْتُرُونِيَّاتِ الدَّقِيقَةِ، لِيَنْهَضُوا بِاقْتِصَادِ مِصْرَ فِي مَجَالَاتٍ يَحْتَاجُ إِلَيْهَا سُوقُ الْعَمَلِ.»
+
+التسليم: كل حاجة في 4_DELIVER_HERE/ (setups/ و clips/) بالاسم بالظبط.

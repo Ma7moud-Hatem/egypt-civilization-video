@@ -1,0 +1,40 @@
+P0 — المنسق: أوراق الشخصيات التسع، الخلفيات الجديدة، صور الماستر للأماكن A وB وB2 وD
+========================================
+
+افتح GUIDE_P0.html على الكمبيوتر (فيه زرار نسخ لكل برومبت). الملف ده نسخة نصية لنفس الدليل.
+
+القواعد:
+1. كل لقطة كلام مدتها ٨ ثواني — اضبطها من إعدادات فلو (البرومبت لوحده مش كفاية).
+2. انسخ البرومبت كامل زي ما هو. ممنوع تغيّر ولا حرف في الحوار.
+3. ولّد ٤ نسخ واسمعها بسماعة: الجملة كاملة؟ النطق صح؟ مفيش كلمة متكررة؟ الشخص الصح بس هو اللي بيتكلم؟
+4. الكبير (الدكتور/الملك) دايمًا شمال الكادر والطلاب يمين الكادر بالترتيب: خديجة، روضة، مريم، رقية، فاطمة، أنس.
+5. لو فلو رفض البرومبت لأنه طويل: امسح أوصاف الناس الساكتين بس. ممنوع تمسح وصف الملك أو الحوار أو فقرات الصوت والمدة.
+6. لو النسخ الـ٤ فشلوا: ولّد ٤ تانيين. لو فشلوا تاني: جرّب «بديل Ingredients» المكتوب تحت اللقطة.
+7. سمّي الملف برقم اللقطة بالظبط (S5-07.mp4) وحطه في 4_DELIVER_HERE/clips. نسخة تانية كويسة: S5-07_t2.mp4.
+8. علّم ✓ على اللقطة هنا لما تخلص — الصفحة بتفتكر شغلك على نفس الجهاز.
+
+ملفات هاتها من زمايلك:
+  - solar_guard_01.jpg  ←  ../TEAM_MATERIALS/solar_guard/solar_guard_01.jpg
+  - lrt_01.jpg  ←  ../TEAM_MATERIALS/lrt/lrt_01.jpg
+  - lrt_02.jpg  ←  ../TEAM_MATERIALS/lrt/lrt_02.jpg
+  - kosen_ext_01.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_ext_01.jpg
+  - kosen_ext_02.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_ext_02.jpg
+  - kosen_lobby.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_lobby.jpg
+  - kosen_corridor.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_corridor.jpg
+  - kosen_lab_3d.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_lab_3d.jpg
+  - kosen_lab_sci.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_lab_sci.jpg
+  - kosen_lab_pc.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_lab_pc.jpg
+  - kosen_hall.jpg  ←  ../TEAM_MATERIALS/kosen_photos/kosen_hall.jpg
+  - vascu_bot_01.jpg  ←  ../TEAM_MATERIALS/vascu_bot/vascu_bot_01.jpg
+
+صور الإعداد (جيمني) — البرومبت في 1_gemini_setups/:
+  ■ SET_A-M.png  — ارفع بالترتيب: BG-04.jpeg ، CH_doctor.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_B-M.png  — ارفع بالترتيب: BG-05.jpeg ، CH_doctor.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_B2-M.png  — ارفع بالترتيب: BG-05E.png ، CH_king.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_D-M5.png  — ارفع بالترتيب: BG-08E.png ، CH_engineer.png ، CH_king.png ، CH_mariam.png ، CH_ruqaya.png ، CH_khadija.png ، CH_rawda.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+
+التسليم: كل حاجة في 4_DELIVER_HERE/ (setups/ و clips/) بالاسم بالظبط.

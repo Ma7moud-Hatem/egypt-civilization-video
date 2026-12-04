@@ -1,0 +1,13 @@
+الملفات دي هتجهز عند زمايلك — خدها من المكان المكتوب (أو اطلبها منهم):
+  CH_king.png  ←  P0/4_DELIVER_HERE/characters/CH_king.png
+  CH_rawda.png  ←  P0/4_DELIVER_HERE/characters/CH_rawda.png
+  CH_khadija.png  ←  P0/4_DELIVER_HERE/characters/CH_khadija.png
+  CH_anas.png  ←  P0/4_DELIVER_HERE/characters/CH_anas.png
+  CH_fatma.png  ←  P0/4_DELIVER_HERE/characters/CH_fatma.png
+  CH_mariam.png  ←  P0/4_DELIVER_HERE/characters/CH_mariam.png
+  CH_ruqaya.png  ←  P0/4_DELIVER_HERE/characters/CH_ruqaya.png
+  BG-20.png  ←  P0/4_DELIVER_HERE/backgrounds/BG-20.png
+  BG-21.png  ←  P0/4_DELIVER_HERE/backgrounds/BG-21.png
+  BG-22.png  ←  P0/4_DELIVER_HERE/backgrounds/BG-22.png
+  BG-23.png  ←  P0/4_DELIVER_HERE/backgrounds/BG-23.png
+  BG-24.png  ←  P0/4_DELIVER_HERE/backgrounds/BG-24.png

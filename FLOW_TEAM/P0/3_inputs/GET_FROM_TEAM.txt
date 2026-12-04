@@ -1,0 +1,13 @@
+الملفات دي هتجهز عند زمايلك — خدها من المكان المكتوب (أو اطلبها منهم):
+  solar_guard_01.jpg  ←  TEAM_MATERIALS/solar_guard/solar_guard_01.jpg
+  lrt_01.jpg  ←  TEAM_MATERIALS/lrt/lrt_01.jpg
+  lrt_02.jpg  ←  TEAM_MATERIALS/lrt/lrt_02.jpg
+  kosen_ext_01.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_ext_01.jpg
+  kosen_ext_02.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_ext_02.jpg
+  kosen_lobby.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_lobby.jpg
+  kosen_corridor.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_corridor.jpg
+  kosen_lab_3d.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_lab_3d.jpg
+  kosen_lab_sci.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_lab_sci.jpg
+  kosen_lab_pc.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_lab_pc.jpg
+  kosen_hall.jpg  ←  TEAM_MATERIALS/kosen_photos/kosen_hall.jpg
+  vascu_bot_01.jpg  ←  TEAM_MATERIALS/vascu_bot/vascu_bot_01.jpg

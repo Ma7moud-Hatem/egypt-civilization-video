@@ -1,0 +1,83 @@
+P2 — المشهد ٢ (سر القناع) + المشهد ٣ (المعجزة والتحول)
+========================================
+
+افتح GUIDE_P2.html على الكمبيوتر (فيه زرار نسخ لكل برومبت). الملف ده نسخة نصية لنفس الدليل.
+
+القواعد:
+1. كل لقطة كلام مدتها ٨ ثواني — اضبطها من إعدادات فلو (البرومبت لوحده مش كفاية).
+2. انسخ البرومبت كامل زي ما هو. ممنوع تغيّر ولا حرف في الحوار.
+3. ولّد ٤ نسخ واسمعها بسماعة: الجملة كاملة؟ النطق صح؟ مفيش كلمة متكررة؟ الشخص الصح بس هو اللي بيتكلم؟
+4. الكبير (الدكتور/الملك) دايمًا شمال الكادر والطلاب يمين الكادر بالترتيب: خديجة، روضة، مريم، رقية، فاطمة، أنس.
+5. لو فلو رفض البرومبت لأنه طويل: امسح أوصاف الناس الساكتين بس. ممنوع تمسح وصف الملك أو الحوار أو فقرات الصوت والمدة.
+6. لو النسخ الـ٤ فشلوا: ولّد ٤ تانيين. لو فشلوا تاني: جرّب «بديل Ingredients» المكتوب تحت اللقطة.
+7. سمّي الملف برقم اللقطة بالظبط (S5-07.mp4) وحطه في 4_DELIVER_HERE/clips. نسخة تانية كويسة: S5-07_t2.mp4.
+8. علّم ✓ على اللقطة هنا لما تخلص — الصفحة بتفتكر شغلك على نفس الجهاز.
+
+ملفات هاتها من زمايلك:
+  - CH_doctor.png  ←  ../P0/4_DELIVER_HERE/characters/CH_doctor.png
+  - CH_khadija.png  ←  ../P0/4_DELIVER_HERE/characters/CH_khadija.png
+  - CH_rawda.png  ←  ../P0/4_DELIVER_HERE/characters/CH_rawda.png
+  - CH_mariam.png  ←  ../P0/4_DELIVER_HERE/characters/CH_mariam.png
+  - CH_ruqaya.png  ←  ../P0/4_DELIVER_HERE/characters/CH_ruqaya.png
+  - CH_fatma.png  ←  ../P0/4_DELIVER_HERE/characters/CH_fatma.png
+  - CH_anas.png  ←  ../P0/4_DELIVER_HERE/characters/CH_anas.png
+  - CH_king.png  ←  ../P0/4_DELIVER_HERE/characters/CH_king.png
+  - SET_B-M.png  ←  ../P0/4_DELIVER_HERE/setups/SET_B-M.png
+
+صور الإعداد (جيمني) — البرومبت في 1_gemini_setups/:
+  ■ SET_B-DR.png  — ارفع بالترتيب: SET_B-M.png ، CH_doctor.png
+  ■ SET_B-DR2.png  — ارفع بالترتيب: SET_B-M.png ، CH_doctor.png
+  ■ SET_B-KH+RW.png  — ارفع بالترتيب: SET_B-M.png ، CH_khadija.png ، CH_rawda.png
+  ■ SET_B-OTS-DR.png  — ارفع بالترتيب: SET_B-M.png ، CH_mariam.png ، CH_doctor.png ، CH_ruqaya.png
+  ■ SET_B-BACK.png  — ارفع بالترتيب: SET_B-M.png ، CH_doctor.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_C-BACK.png  — ارفع بالترتيب: SET_B-BACK.png ، CH_doctor.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+  ■ SET_C-MR.png  — ارفع بالترتيب: SET_B-M.png ، CH_mariam.png
+  ■ SET_C-MR+RQ.png  — ارفع بالترتيب: SET_B-M.png ، CH_mariam.png ، CH_ruqaya.png
+  ■ SET_C-DR.png  — ارفع بالترتيب: SET_B-DR.png ، CH_doctor.png
+  ■ SET_C-KH+RW.png  — ارفع بالترتيب: SET_B-KH+RW.png ، CH_khadija.png ، CH_rawda.png
+  ■ SET_C-FT+AN.png  — ارفع بالترتيب: SET_B-M.png ، CH_fatma.png ، CH_anas.png
+  ■ SET_C-CASE.png  — ارفع بالترتيب: BG-06.jpeg
+  ■ SET_C-DR-X.png  — ارفع بالترتيب: SET_B-M.png ، CH_doctor.png
+  ■ SET_C-KG-X.png  — ارفع بالترتيب: SET_C-DR-X.png ، CH_king.png
+  ■ SET_C-KG.png  — ارفع بالترتيب: SET_C-KG-X.png ، CH_king.png
+
+اللقطات (فلو) — البرومبت في 2_flow_shots/:
+  ■ S2-01  [6 ثواني · Frames to Video]  بداية: SET_B-BACK.png
+  ■ S2-02  [8 ثواني · Frames to Video]  بداية: SET_B-DR2.png
+      الدكتور: «وَخَيْرُ شَاهِدٍ عَلَى ذَلِكَ هَذِهِ التُّحْفَةُ الْفَنِّيَّةُ الْعَظِيمَةُ.»
+  ■ S2-03  [8 ثواني · Frames to Video]  بداية: SET_B-DR.png
+      الدكتور: «أَمَامَكُمْ قِنَاعُ أَشْهَرِ مُلُوكِ الدَّوْلَةِ الْحَدِيثَةِ: الْمَلِكِ تُوت عَنْخ آمُون!»
+  ■ S2-04  [8 ثواني · Frames to Video]  بداية: SET_B-KH+RW.png
+      روضة: «إِنَّهُ مُذْهِلٌ حَقًّا! كُلُّ تَفْصِيلَةٍ فِيهِ دَقِيقَةٌ، وَكَأَنَّهُ صُنِعَ بِتِقْنِيَاتٍ حَدِيثَةٍ!»
+  ■ S2-05  [8 ثواني · Frames to Video]  بداية: SET_B-OTS-DR.png
+      الدكتور: «وَهُنَا تَكْمُنُ عَظَمَةُ الْمِصْرِيِّ الْقَدِيمِ؛ فَقَدْ صَنَعَ بِإِتْقَانٍ أَعْمَالًا ظَلَّتْ آلَافَ السِّنِينَ شَاهِدَةً عَلَى عَبْقَرِيَّتِهِ.»
+  ■ S2-06  [8 ثواني · Frames to Video]  بداية: SET_B-KH+RW.png
+      خديجة: «دُكْتُورْ، هَلْ كَانَ الْمِصْرِيُّ الْقَدِيمُ مُتَقَدِّمًا إِلَى هَذِهِ الدَّرَجَةِ فِي الْعُلُومِ؟»
+  ■ S2-07  [8 ثواني · Frames to Video]  بداية: SET_B-DR.png
+      الدكتور: «بَلْ وَأَكْثَرَ مِمَّا تَتَصَوَّرُونَ! فَقَدْ أَبْدَعَ فِي الْعُلُومِ وَالصِّنَاعَةِ وَالْفُنُونِ جَمِيعًا.»
+  ■ S2-08  [6 ثواني · Frames to Video]  بداية: SET_B-BACK.png
+  ■ S3-01  [6 ثواني · Frames to Video]  بداية: SET_C-BACK.png
+  ■ S3-02  [8 ثواني · Frames to Video]  بداية: SET_C-MR.png
+      مريم: «مَا هَذَا؟! هَلْ رَأَيْتُمْ مَا حَدَثَ؟!»
+  ■ S3-03  [8 ثواني · Frames to Video]  بداية: SET_C-MR+RQ.png
+      رقية: «انْظُرُوا إِلَى الْقِنَاعِ! أَعْتَقِدُ أَنَّنِي رَأَيْتُ شَيْئًا يَتَحَرَّكُ!»
+  ■ S3-04  [8 ثواني · Frames to Video]  بداية: SET_C-DR.png
+      الدكتور: «اهْدَؤُوا يَا أَبْنَائِي... لَا بُدَّ أَنَّ هُنَاكَ تَفْسِيرًا لِمَا يَحْدُثُ!»
+  ■ S3-05  [8 ثواني · Frames to Video]  بداية: SET_C-KH+RW.png
+      خديجة: «الْقِنَاعُ يَتَوَهَّجُ! مَاذَا يَحْدُثُ؟!»
+  ■ S3-06  [8 ثواني · Frames to Video]  بداية: SET_C-FT+AN.png
+      أنس: «دُكْتُورْ! ابْتَعِدْ! الْقِنَاعُ يَتَحَرَّكُ!»
+  ■ S3-07  [6 ثواني · Frames to Video]  بداية: SET_C-CASE.png
+  ■ S3-08  [8 ثواني · Frames to Video]  بداية: SET_C-DR-X.png  نهاية: SET_C-KG-X.png
+  ■ S3-09  [6 ثواني · Frames to Video]  بداية: SET_C-KG.png
+  ■ S3-10  [8 ثواني · Frames to Video]  بداية: SET_C-FT+AN.png
+      فاطمة: «يَا إِلَهِي! مَاذَا حَدَثَ؟!»
+  ■ S3-11  [8 ثواني · Frames to Video]  بداية: SET_C-KH+RW.png
+      روضة: «إِنَّهُ الْمَلِكُ تُوت عَنْخ آمُون!»
+  ■ S3-12  [8 ثواني · Frames to Video]  بداية: SET_C-MR+RQ.png
+      رقية: «هَلْ هَذَا حَقِيقِيٌّ؟! لَقَدْ عَادَ الْمَلِكُ إِلَى الْحَيَاةِ!»
+  ■ S3-13  [8 ثواني · Frames to Video]  بداية: SET_C-KH+RW.png
+      خديجة: «إِنَّنَا لَا نَحْلُمُ، أَلَيْسَ كَذَلِكَ؟!»
+
+التسليم: كل حاجة في 4_DELIVER_HERE/ (setups/ و clips/) بالاسم بالظبط.

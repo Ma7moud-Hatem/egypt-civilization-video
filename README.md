@@ -6,6 +6,8 @@
 
 **ابدأ من [`V2/00_MASTER_PLAN.md`](V2/00_MASTER_PLAN.md)** ← ثم [`V2/05_NEEDS.md`](V2/05_NEEDS.md) (ما نحتاجه منكم) ← ثم [`V2/flow/README.md`](V2/flow/README.md) (التنفيذ).
 
+**للفريق (من غير GitHub):** فولدر [`FLOW_TEAM/`](FLOW_TEAM/00_START_HERE.txt): لكل واحد فولدر باسمه (P0 ← P7) فيه دليله بزرار نسخ لكل برومبت، والبرومبتات كملفات نصية، وصوره، ومكان يسلّم فيه (`4_DELIVER_HERE`). ارفعوه على Google Drive وشاركوه. يُبنى بالأمر `python3 tools/v2/pack.py`.
+
 كل ملفات V2 تُولَّد من `tools/v2/story.py` بالأمر `python3 tools/v2/build.py`.
 
 > النسخة الأولى (`production/`، `01_script/`، `02_prompts/`، `tools/story.py`) باقية للرجوع إليها فقط — **لا تنفذوا منها**.

@@ -1,0 +1,69 @@
+P7 — المشهد ٨ (٢): المعامل · القاعة الرئيسية · الختام
+========================================
+
+افتح GUIDE_P7.html على الكمبيوتر (فيه زرار نسخ لكل برومبت). الملف ده نسخة نصية لنفس الدليل.
+
+القواعد:
+1. كل لقطة كلام مدتها ٨ ثواني — اضبطها من إعدادات فلو (البرومبت لوحده مش كفاية).
+2. انسخ البرومبت كامل زي ما هو. ممنوع تغيّر ولا حرف في الحوار.
+3. ولّد ٤ نسخ واسمعها بسماعة: الجملة كاملة؟ النطق صح؟ مفيش كلمة متكررة؟ الشخص الصح بس هو اللي بيتكلم؟
+4. الكبير (الدكتور/الملك) دايمًا شمال الكادر والطلاب يمين الكادر بالترتيب: خديجة، روضة، مريم، رقية، فاطمة، أنس.
+5. لو فلو رفض البرومبت لأنه طويل: امسح أوصاف الناس الساكتين بس. ممنوع تمسح وصف الملك أو الحوار أو فقرات الصوت والمدة.
+6. لو النسخ الـ٤ فشلوا: ولّد ٤ تانيين. لو فشلوا تاني: جرّب «بديل Ingredients» المكتوب تحت اللقطة.
+7. سمّي الملف برقم اللقطة بالظبط (S5-07.mp4) وحطه في 4_DELIVER_HERE/clips. نسخة تانية كويسة: S5-07_t2.mp4.
+8. علّم ✓ على اللقطة هنا لما تخلص — الصفحة بتفتكر شغلك على نفس الجهاز.
+
+ملفات هاتها من زمايلك:
+  - CH_king.png  ←  ../P0/4_DELIVER_HERE/characters/CH_king.png
+  - CH_rawda.png  ←  ../P0/4_DELIVER_HERE/characters/CH_rawda.png
+  - CH_khadija.png  ←  ../P0/4_DELIVER_HERE/characters/CH_khadija.png
+  - CH_anas.png  ←  ../P0/4_DELIVER_HERE/characters/CH_anas.png
+  - CH_fatma.png  ←  ../P0/4_DELIVER_HERE/characters/CH_fatma.png
+  - CH_mariam.png  ←  ../P0/4_DELIVER_HERE/characters/CH_mariam.png
+  - CH_ruqaya.png  ←  ../P0/4_DELIVER_HERE/characters/CH_ruqaya.png
+  - BG-20.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-20.png
+  - BG-21.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-21.png
+  - BG-22.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-22.png
+  - BG-23.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-23.png
+  - BG-24.png  ←  ../P0/4_DELIVER_HERE/backgrounds/BG-24.png
+
+صور الإعداد (جيمني) — البرومبت في 1_gemini_setups/:
+  ■ SET_G-WALK-RW.png  — ارفع بالترتيب: BG-20.png ، CH_king.png ، CH_rawda.png
+  ■ SET_G-LAB-3D.png  — ارفع بالترتيب: BG-21.png ، CH_king.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+  ■ SET_G-LAB-SCI.png  — ارفع بالترتيب: BG-22.png ، CH_king.png ، CH_khadija.png ، CH_rawda.png
+  ■ SET_G-LAB-PC.png  — ارفع بالترتيب: BG-23.png ، CH_king.png ، CH_anas.png ، CH_fatma.png
+  ■ SET_G-LAB-MR.png  — ارفع بالترتيب: SET_G-LAB-3D.png ، CH_mariam.png
+  ■ SET_G-KG-LAB.png  — ارفع بالترتيب: SET_G-LAB-3D.png ، CH_king.png
+  ■ SET_GH-M.png  — ارفع بالترتيب: BG-24.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_king.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+  ■ SET_GH-KG.png  — ارفع بالترتيب: SET_GH-M.png ، CH_king.png
+  ■ SET_GH-KH+RW.png  — ارفع بالترتيب: SET_GH-M.png ، CH_khadija.png ، CH_rawda.png
+  ■ SET_GH-KH.png  — ارفع بالترتيب: SET_GH-M.png ، CH_khadija.png
+  ■ SET_GH-STU.png  — ارفع بالترتيب: SET_GH-M.png ، CH_khadija.png ، CH_rawda.png ، CH_mariam.png ، CH_ruqaya.png ، CH_fatma.png ، CH_anas.png
+    ⚠ أكتر من ٥ أشخاص: اعملها على مرتين (التفاصيل في الدليل).
+
+اللقطات (فلو) — البرومبت في 2_flow_shots/:
+  ■ S8-17  [8 ثواني · Frames to Video]  بداية: SET_G-WALK-RW.png
+      روضة: «لَدَيْنَا فُصُولٌ مُكَيَّفَةٌ مُزَوَّدَةٌ بِأَحْدَثِ التِّقْنِيَّاتِ، وَمَعَامِلُ لِلْفِيزْيَاءِ وَالْكِيمْيَاءِ وَالْأَحْيَاءِ.»
+  ■ S8-18  [6 ثواني · Frames to Video]  بداية: SET_G-LAB-SCI.png
+  ■ S8-19  [6 ثواني · Frames to Video]  بداية: SET_G-LAB-PC.png
+  ■ S8-20  [8 ثواني · Frames to Video]  بداية: SET_G-LAB-MR.png
+      مريم: «وَاسْمَحْ لَنَا أَنْ نُرِيَكَ مَعَامِلَ الْحَاسِبِ وَاللُّغَاتِ وَالرَّسْمِ الْهَنْدَسِيِّ، وَالطَّابِعَاتِ الثُّلَاثِيَّةِ الْأَبْعَادِ!»
+  ■ S8-21  [6 ثواني · Frames to Video]  بداية: SET_G-LAB-3D.png
+  ■ S8-22  [8 ثواني · Frames to Video]  بداية: SET_G-KG-LAB.png
+      الملك: «بَنَيْنَا مَجْدَنَا بِالْحَجَرِ، وَأَنْتُمْ تَبْنُونَهُ بِالْعِلْمِ!»
+  ■ S8-23  [8 ثواني · Frames to Video]  بداية: SET_GH-KH+RW.png
+      روضة: «وَنُعَاهِدُكَ يَا جَلَالَةَ الْمَلِكِ أَنْ نُوَاصِلَ الْمَسِيرَةَ بِإِخْلَاصٍ.»
+  ■ S8-24  [8 ثواني · Frames to Video]  بداية: SET_GH-KH.png
+      خديجة: «سَنَرْفَعُ اسْمَ مِصْرَ عَالِيًا بِعِلْمِنَا وَعَمَلِنَا، لِيَظَلَّ تَارِيخُهَا حَاضِرًا وَمُسْتَقْبَلُهَا مُشْرِقًا!»
+  ■ S8-25  [8 ثواني · Frames to Video]  بداية: SET_GH-KG.png
+      الملك: «إِذَنْ فَلْتَعْلَمِ الدُّنْيَا كُلُّهَا... أَنَّ مِصْرَ الَّتِي أَضَاءَتْ فَجْرَ الْحَضَارَةِ بِعِلْمِ أَجْدَادِهَا،»
+  ■ S8-26  [8 ثواني · Frames to Video]  بداية: S8-25_last.png
+      الملك: «سَتُضِيءُ آفَاقَ الْمُسْتَقْبَلِ بِعُقُولِ أَبْنَائِهَا!»
+  ■ S8-27  [8 ثواني · Frames to Video]  بداية: SET_GH-STU.png
+      الطلاب: «تَحْيَا مِصْرُ!»
+  ■ S8-28  [8 ثواني · Frames to Video]  بداية: SET_GH-M.png
+      الملك: «مِنْ أَجْدَادٍ صَنَعُوا الْحَضَارَةَ... إِلَى أَحْفَادٍ يَصْنَعُونَ الْمُسْتَقْبَلَ!»
+  ■ S8-29  [6 ثواني · Frames to Video]  بداية: BG-05.jpeg
+
+التسليم: كل حاجة في 4_DELIVER_HERE/ (setups/ و clips/) بالاسم بالظبط.
