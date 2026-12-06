@@ -10,13 +10,15 @@
   · سرير المكان: 04_audio/beds/<museum|maskhall|demo|road|kosen|outdoor>.wav، وإن غاب يُولَّد سرير هادئ مؤقت.
   · الموسيقى: 04_audio/music/music_0N*.{wav,mp3,flac,m4a} بتداخل ١٫٥ث، وخفض آلي −٩dB تحت الكلام.
     إن غاب مقطع يُوضع «بساط» نغمي مؤقت (للمراجعة فقط — يظهر في التقرير).
-  · المؤثرات: 04_audio/sfx/<الاسم>*.{wav,mp3,flac} في أوقاتها من إشارات الموشن جرافيك والومضات.
+  · المؤثرات: 04_audio/sfx/<الاسم>*.{wav,mp3,flac} في أوقاتها من إشارات الموشن جرافيك والومضات؛ وإن غاب الملف
+    يُستخدم بديل مولَّد بالكود (sfx_synth.py) ويُذكر في التقرير.
   · النهائي: loudnorm بمرورين ⇒ −١٤ LUFS متكامل · −١ dBTP.
 """
 import glob, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import AUDIO, CACHE, OUTDIR, SR, MALE, sh, load_json  # noqa: E402
+import sfx_synth  # noqa: E402
 
 DUCK_DB = -9.0
 XF = 1.5
@@ -232,7 +234,7 @@ def main():
     tmp = os.path.join(CACHE, 'audio')
     os.makedirs(tmp, exist_ok=True)
     dlg, beds, mus, fx = (np.zeros((n, 2), np.float32) for _ in range(4))
-    rep = dict(missing_lines=[], beds_synth=set(), music_pad=[], sfx_missing={}, sfx_ok=0)
+    rep = dict(missing_lines=[], beds_synth=set(), music_pad=[], sfx_missing={}, sfx_synth={}, sfx_ok=0)
 
     ir = hall_ir()
     from concurrent.futures import ThreadPoolExecutor
@@ -258,11 +260,15 @@ def main():
         put(mus, x, st)
     mus *= duck_env(dlg, n)[:, None]
 
-    cache = {}
+    cache, synth = {}, set()
     for s in T['sfx']:
         name = s['name']
         if name not in cache:
             p = find('sfx', name)
+            if not p:                        # بديل مولَّد بالكود حتى تصل الحزمة الحقيقية
+                p = sfx_synth.get(name)
+                if p:
+                    synth.add(name)
             cache[name] = None if not p else decode(p)
             if cache[name] is not None:
                 pk = np.max(np.abs(cache[name])) + 1e-9
@@ -272,6 +278,8 @@ def main():
         else:
             put(fx, cache[name], s['t'])
             rep['sfx_ok'] += 1
+            if name in synth:
+                rep['sfx_synth'].setdefault(name, []).append(s['src'])
 
     mix = dlg + beds + mus + fx
     stems = os.path.join(CACHE, 'stems')
@@ -284,7 +292,7 @@ def main():
     m = loudnorm2(raw, out, -14, tp=-1.0, lra=11)
     report(T, rep, m)
     print(f"✓ المكساج ⇒ {os.path.relpath(out)} (قبل التطبيع {m['input_i']} LUFS) · مؤثرات: {rep['sfx_ok']} موضوعة، "
-          f"{len(rep['sfx_missing'])} اسمًا ناقصًا · موسيقى مؤقتة: {sorted(set(rep['music_pad']))}")
+          f"{len(rep['sfx_synth'])} مولَّدًا مؤقتًا، {len(rep['sfx_missing'])} ناقصًا · موسيقى مؤقتة: {sorted(set(rep['music_pad']))}")
     return out
 
 
@@ -307,7 +315,13 @@ def report(T, rep, m):
          ' — ضعوا الملفات في `04_audio/music/` بأسماء `music_01…music_07`',
          f"- أسرّة المكان: {'حقيقية ✅' if not rep['beds_synth'] else '⚠️ مولّدة مؤقتًا: ' + '، '.join(sorted(rep['beds_synth']))}"
          ' — `04_audio/beds/<المكان>.wav` (museum · maskhall · demo · road · kosen · outdoor)',
-         f"- المؤثرات: {rep['sfx_ok']} موضوعة", '']
+         f"- المؤثرات: {rep['sfx_ok']} موضوعة"
+         + (f" — ⚠️ منها {sum(map(len, rep['sfx_synth'].values()))} من {len(rep['sfx_synth'])} اسمًا **مولَّدة بالكود مؤقتًا** (`sfx_synth.py`)" if rep['sfx_synth'] else ''), '']
+    if rep['sfx_synth']:
+        L += ['## مؤثرات مولَّدة مؤقتًا — تُستبدل بملف حقيقي `04_audio/sfx/<الاسم>.wav`', '', '| الاسم | عدد المرات | يستخدمه |', '|---|---|---|']
+        for k, v in sorted(rep['sfx_synth'].items()):
+            L.append(f"| `{k}` | {len(v)} | {'، '.join(sorted(set(v)))} |")
+        L.append('')
     if rep['sfx_missing']:
         L += ['## مؤثرات ناقصة (`04_audio/sfx/<الاسم>.wav`)', '', '| الاسم | عدد المرات | يستخدمه |', '|---|---|---|']
         for k, v in sorted(rep['sfx_missing'].items()):
