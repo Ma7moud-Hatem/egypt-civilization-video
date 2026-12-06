@@ -51,3 +51,9 @@ export const PINS: { vascuScreen: Quad; portraitEg: Quad; portraitJp: Quad } = {
   portraitEg: [[560, 170], [860, 170], [860, 560], [560, 560]],
   portraitJp: [[1060, 170], [1360, 170], [1360, 560], [1060, 560]],
 };
+
+/** لافتات المكان الصغيرة (MG-LOC) — أسفل اليمين. */
+export const PLACES_TEXT: Record<"gem" | "kosen", { title: string; sub: string }> = {
+  gem: { title: "المتحف المصري الكبير", sub: "الجيزة" },
+  kosen: { title: "معهد كوزن المصري الياباني", sub: "العاشر من رمضان" },
+};

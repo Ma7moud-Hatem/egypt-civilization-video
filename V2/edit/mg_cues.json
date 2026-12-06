@@ -1,4 +1,21 @@
 {
+ "MG-T0": {
+  "over": "0:00–0:02.5 ظلام + خط ضوء ذهبي",
+  "sfx": [
+   [
+    0,
+    "heartbeat"
+   ],
+   [
+    0.9,
+    "heartbeat"
+   ],
+   [
+    0.2,
+    "low_drone_rise"
+   ]
+  ]
+ },
  "MG-T1": {
   "over": "S0-05 (البطيئة)",
   "sfx": [
@@ -91,6 +108,24 @@
   "sfx": [
    [
     0.05,
+    "soft_swoosh"
+   ]
+  ]
+ },
+ "MG-LOC-gem": {
+  "over": "S0-02 درون المتحف",
+  "sfx": [
+   [
+    0.1,
+    "soft_swoosh"
+   ]
+  ]
+ },
+ "MG-LOC-kosen": {
+  "over": "S8-11 الوصول للمعهد",
+  "sfx": [
+   [
+    0.1,
     "soft_swoosh"
    ]
   ]

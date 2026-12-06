@@ -27,6 +27,33 @@ const CaFilter: React.FC<{ id: string; amt: number }> = ({ id, amt }) => (
   </svg>
 );
 
+// ───────────────────────── MG-T0: ظلام + خط ضوء ذهبي (٠:٠٠–٠:٠٢٫٥) ─────────────────────────
+export const T0: React.FC = () => {
+  const f = useCurrentFrame();
+  const draw = prog(f, 0.2, 1.9, (x) => x * x * (3 - 2 * x));
+  const pulse = 0.75 + 0.25 * Math.sin(f / 3);
+  const out = 1 - prog(f, 2.2, 2.5);
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <AbsoluteFill style={{ opacity: out }}>
+        <div
+          style={{
+            position: "absolute",
+            top: 539,
+            left: 960 - 760 * draw,
+            width: 1520 * draw,
+            height: 2,
+            background: `linear-gradient(90deg, transparent, ${C.gold} 20%, #fff7d6 50%, ${C.gold} 80%, transparent)`,
+            boxShadow: `0 0 ${18 * pulse}px ${C.goldLight}, 0 0 ${60 * pulse}px ${C.gold}`,
+          }}
+        />
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse ${30 * draw + 1}% 6% at 50% 50%, ${C.gold}40, transparent 70%)` }} />
+        <DustField frame={f} n={30} seed="t0" opacity={draw * 0.5} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 // ───────────────────────── MG-T1 ─────────────────────────
 export const T1: React.FC = () => {
   const f = useCurrentFrame();

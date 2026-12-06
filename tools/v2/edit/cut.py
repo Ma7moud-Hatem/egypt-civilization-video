@@ -6,6 +6,14 @@
   python3 tools/v2/edit/cut.py edl   CLIPS_DIR            ← قائمة القص (أول صوت − ٠٫١٢ث … آخر صوت + ٠٫٢٠ث) ⇒ V2/edit/EDL.json
   python3 tools/v2/edit/cut.py rough CLIPS_DIR OUT.mp4    ← نسخة أولى بالترتيب: قص + تسريع ×١٫٠٧ + توحيد الصوت
 
+الخط الكامل (04_MONTAGE_PLAN.md §٢–٩):
+  python3 tools/v2/edit/cut.py grade    CLIPS_DIR [--sheet] ← LUT لكل مقطع (مطابقة لون + مظهر المشهد)
+  python3 tools/v2/edit/cut.py timeline CLIPS_DIR         ← التايملاين الكامل ⇒ V2/edit/timeline.json + timeline_report.md
+  python3 tools/v2/edit/cut.py picture  [--scale 0.5]     ← الصورة (قص · تسريع · LUT · دفع · تشطيب · موشن · ومضات)
+  python3 tools/v2/edit/cut.py mix                        ← المكساج (حوار · أسرّة · موسيقى بخفض آلي · مؤثرات · −١٤ LUFS)
+  python3 tools/v2/edit/cut.py master   [--scale 0.5] [--prores] ← الملفات النهائية + V2/edit/gates.md + صفحات الوجوه
+  python3 tools/v2/edit/cut.py all      CLIPS_DIR [--scale 0.5]  ← كل ما سبق بالترتيب
+
 أسماء المقاطع: رقم اللقطة (S5-07.mp4). يقبل أيضًا S5-07_t2.mp4 أو s5-07 أي حالة أحرف؛ الأفضلية للاسم المطابق تمامًا.
 """
 import csv, json, os, re, subprocess, sys
@@ -13,7 +21,7 @@ import csv, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 SHOTLIST = os.path.join(ROOT, 'V2', 'shotlist.json')
-OUTDIR = os.path.join(ROOT, 'V2', 'edit')
+OUTDIR = os.environ.get('EDIT_OUT') or os.path.join(ROOT, 'V2', 'edit')
 
 SPEED = 1.07          # تسريع الحوار (صورة + صوت)
 HEAD, TAIL = 0.12, 0.20
@@ -189,8 +197,29 @@ def rough(clips, out_mp4):
             '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', out_mp4])
     print('✓', out_mp4 if not r.returncode else r.stderr[-400:])
 
+def stage(name, *argv):
+    """تشغيل مرحلة من الخط الكامل (كل مرحلة ملف مستقل يقرأ ويكتب في V2/edit و 03_assets/edit_cache)."""
+    r = subprocess.run([sys.executable, os.path.join(HERE, f'{name}.py'), *argv])
+    if r.returncode:
+        sys.exit(f'✗ توقفت المرحلة {name}')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 3:
+    a = sys.argv[1:]
+    if not a or a[0] not in ('qc', 'edl', 'rough', 'grade', 'timeline', 'picture', 'mix', 'master', 'all'):
         print(__doc__); sys.exit(1)
-    cmd, d = sys.argv[1], sys.argv[2]
-    {'qc': lambda: qc(d), 'edl': lambda: edl(d), 'rough': lambda: rough(d, sys.argv[3])}[cmd]()
+    cmd, rest = a[0], a[1:]
+    flags = [x for x in rest if x.startswith('--')]
+    scale = ['--scale', rest[rest.index('--scale') + 1]] if '--scale' in rest else []
+    if cmd in ('qc', 'edl', 'rough'):
+        d = rest[0]
+        {'qc': lambda: qc(d), 'edl': lambda: edl(d), 'rough': lambda: rough(d, rest[1])}[cmd]()
+    elif cmd != 'all':
+        stage(cmd, *rest)
+    else:
+        d = rest[0]
+        stage('grade', d)
+        stage('timeline', d)
+        stage('picture', *scale)
+        stage('mix')
+        stage('master', *scale, *[f for f in flags if f == '--prores'])

@@ -28,7 +28,7 @@
 | `shared/` | الشخصيات والخلفيات والمراجع الحقيقية وصور المشروعات |
 | `claude-skills/` | مهارات Claude Code الأربع للمشروع |
 | `source/` | المسرحية الأصلية (PDF ونص)، ووصف المشروعات `PROJECTS.md` |
-| `tools/` | `v2/story.py` + `v2/build.py` (النسخة الثانية) · `v2/remotion/` (الموشن جرافيك) · `v2/edit/cut.py` (المونتاج) · `story.py` + `build.py` (النسخة الأولى) |
+| `tools/` | `v2/story.py` + `v2/build.py` (النسخة الثانية) · `v2/remotion/` (الموشن جرافيك) · `v2/edit/cut.py` (المونتاج الآلي الكامل: `cut.py all CLIPS_DIR`) · `story.py` + `build.py` (النسخة الأولى) |
 
 ## على جهاز جديد
 

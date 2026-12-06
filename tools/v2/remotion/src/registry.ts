@@ -7,8 +7,9 @@
 import React from "react";
 import mgJson from "./generated/mg.json";
 import meta from "./mg_meta.json";
-import { T1, T2, T3, P2 } from "./mg/Titles";
+import { T0, T1, T2, T3, P2 } from "./mg/Titles";
 import { LowerThird } from "./mg/LowerThird";
+import { PlaceLabel } from "./mg/PlaceLabel";
 import { V1, V2, V3, V4, V4Flat, V5 } from "./mg/Vascu";
 import { S0, S1, S2, S3, S4, S5, S6 } from "./mg/Solar";
 import { K1, K2, K3 } from "./mg/Kosen";
@@ -18,7 +19,7 @@ export type Group = "titles" | "people" | "vascu" | "solar" | "kosen" | "ending"
 export type MgDef = { id: string; group: Group; component: React.FC; dur: number };
 
 const D = mgJson as Record<string, { dur: number }>;
-const M = meta as Record<string, { list: string; group: Group }>;
+const M = meta as Record<string, { list: string; group: Group; dur?: number }>;
 
 const L = (who: "hosts" | "vascu" | "solar" | "doctor") => {
   const C: React.FC = () => React.createElement(LowerThird, { who });
@@ -26,7 +27,14 @@ const L = (who: "hosts" | "vascu" | "solar" | "doctor") => {
   return C;
 };
 
+const LOC = (place: "gem" | "kosen") => {
+  const C: React.FC = () => React.createElement(PlaceLabel, { place });
+  C.displayName = `LOC_${place}`;
+  return C;
+};
+
 const COMPONENTS: Record<string, React.FC> = {
+  "MG-T0": T0,
   "MG-T1": T1,
   "MG-T2": T2,
   "MG-T3": T3,
@@ -35,6 +43,8 @@ const COMPONENTS: Record<string, React.FC> = {
   "MG-L-vascu": L("vascu"),
   "MG-L-solar": L("solar"),
   "MG-L-doctor": L("doctor"),
+  "MG-LOC-gem": LOC("gem"),
+  "MG-LOC-kosen": LOC("kosen"),
   "MG-V1": V1,
   "MG-V2": V2,
   "MG-V3": V3,
@@ -57,4 +67,4 @@ const COMPONENTS: Record<string, React.FC> = {
 
 export const MG: MgDef[] = Object.keys(M)
   .filter((id) => COMPONENTS[id])
-  .map((id) => ({ id, group: M[id].group, component: COMPONENTS[id], dur: D[M[id].list]?.dur ?? 3 }));
+  .map((id) => ({ id, group: M[id].group, component: COMPONENTS[id], dur: M[id].dur ?? D[M[id].list]?.dur ?? 3 }));

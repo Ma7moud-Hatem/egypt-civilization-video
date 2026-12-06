@@ -1,4 +1,29 @@
 {
+ "MG-T0": {
+  "list": "MG-T0",
+  "group": "titles",
+  "alpha": false,
+  "dur": 2.5,
+  "needs": [],
+  "sfx": [
+   [
+    0,
+    "heartbeat"
+   ],
+   [
+    0.9,
+    "heartbeat"
+   ],
+   [
+    0.2,
+    "low_drone_rise"
+   ]
+  ],
+  "over": "0:00–0:02.5 ظلام + خط ضوء ذهبي",
+  "place": {
+   "mode": "opening"
+  }
+ },
  "MG-T1": {
   "list": "MG-T1",
   "group": "titles",
@@ -18,7 +43,10 @@
     "dust_whoosh"
    ]
   ],
-  "over": "S0-05 (البطيئة)"
+  "over": "S0-05 (البطيئة)",
+  "place": {
+   "mode": "opening"
+  }
  },
  "MG-T2": {
   "list": "MG-T2",
@@ -39,7 +67,10 @@
     "dust_crumble"
    ]
   ],
-  "over": "S0-07 — الإطار ٠ على لمعة عيني القناع"
+  "over": "S0-07 — الإطار ٠ على لمعة عيني القناع",
+  "place": {
+   "mode": "opening"
+  }
  },
  "MG-T3": {
   "list": "MG-T3",
@@ -58,7 +89,10 @@
     "shimmer"
    ]
   ],
-  "over": "بعد MG-T2 مباشرة (يكمل الغبار)"
+  "over": "بعد MG-T2 مباشرة (يكمل الغبار)",
+  "place": {
+   "mode": "opening"
+  }
  },
  "MG-P2": {
   "list": "MG-P2",
@@ -75,7 +109,12 @@
     "shimmer"
    ]
   ],
-  "over": "S5-01 أول ٣ث"
+  "over": "S5-01 أول ٣ث",
+  "place": {
+   "shot": "S5-01",
+   "at": "start",
+   "mode": "overlay"
+  }
  },
  "MG-L-hosts": {
   "list": "MG-L",
@@ -88,7 +127,15 @@
     "soft_swoosh"
    ]
   ],
-  "over": "أول ظهور مؤثر لخديجة وروضة"
+  "over": "أول ظهور مؤثر لخديجة وروضة",
+  "place": {
+   "first_of": [
+    "خديجة",
+    "روضة"
+   ],
+   "at": 0.3,
+   "mode": "overlay"
+  }
  },
  "MG-L-vascu": {
   "list": "MG-L",
@@ -101,7 +148,16 @@
     "hud_click"
    ]
   ],
-  "over": "أول ظهور لمريم ورقية في المشهد ٥"
+  "over": "أول ظهور لمريم ورقية في المشهد ٥",
+  "place": {
+   "first_of": [
+    "مريم",
+    "رقية"
+   ],
+   "scene": 5,
+   "at": 0.3,
+   "mode": "overlay"
+  }
  },
  "MG-L-solar": {
   "list": "MG-L",
@@ -114,7 +170,16 @@
     "hud_click"
    ]
   ],
-  "over": "أول ظهور لأنس وفاطمة في المشهد ٦"
+  "over": "أول ظهور لأنس وفاطمة في المشهد ٦",
+  "place": {
+   "first_of": [
+    "أنس",
+    "فاطمة"
+   ],
+   "scene": 6,
+   "at": 0.3,
+   "mode": "overlay"
+  }
  },
  "MG-L-doctor": {
   "list": "MG-L",
@@ -127,7 +192,50 @@
     "soft_swoosh"
    ]
   ],
-  "over": "أول جملة للدكتور"
+  "over": "أول جملة للدكتور",
+  "place": {
+   "first_of": [
+    "الدكتور"
+   ],
+   "at": 0.3,
+   "mode": "overlay"
+  }
+ },
+ "MG-LOC-gem": {
+  "list": "MG-LOC",
+  "group": "people",
+  "alpha": true,
+  "dur": 3.5,
+  "needs": [],
+  "sfx": [
+   [
+    0.1,
+    "soft_swoosh"
+   ]
+  ],
+  "over": "S0-02 درون المتحف",
+  "place": {
+   "mode": "opening"
+  }
+ },
+ "MG-LOC-kosen": {
+  "list": "MG-LOC",
+  "group": "people",
+  "alpha": true,
+  "dur": 3.5,
+  "needs": [],
+  "sfx": [
+   [
+    0.1,
+    "soft_swoosh"
+   ]
+  ],
+  "over": "S8-11 الوصول للمعهد",
+  "place": {
+   "shot": "S8-11",
+   "at": 0.15,
+   "mode": "overlay"
+  }
  },
  "MG-V1": {
   "list": "MG-V1",
@@ -154,7 +262,12 @@
     "hud_click"
    ]
   ],
-  "over": "النصف الثاني من S5-16"
+  "over": "النصف الثاني من S5-16",
+  "place": {
+   "shot": "S5-16",
+   "at": "half",
+   "mode": "insert"
+  }
  },
  "MG-V2": {
   "list": "MG-V2",
@@ -175,7 +288,12 @@
     "scan_beep"
    ]
   ],
-  "over": "معظم S5-18"
+  "over": "معظم S5-18",
+  "place": {
+   "shot": "S5-18",
+   "at": 0.12,
+   "mode": "insert"
+  }
  },
  "MG-V3": {
   "list": "MG-V3",
@@ -206,7 +324,12 @@
     "success_chime"
    ]
   ],
-  "over": "النصف الثاني من S5-19"
+  "over": "النصف الثاني من S5-19",
+  "place": {
+   "shot": "S5-19",
+   "at": "half",
+   "mode": "insert"
+  }
  },
  "MG-V4": {
   "list": "MG-V4",
@@ -229,7 +352,12 @@
     "success_chime"
    ]
   ],
-  "over": "S5-20 — يركَّب على الشاشة الجانبية (corner pin)"
+  "over": "S5-20 — يركَّب على الشاشة الجانبية (corner pin)",
+  "place": {
+   "shot": "S5-20",
+   "at": "start",
+   "mode": "overlay"
+  }
  },
  "MG-V4-flat": {
   "list": "MG-V4",
@@ -248,7 +376,13 @@
     "success_chime"
    ]
   ],
-  "over": "فلاش ١ث في S7-02 + بديل كامل الكادر لـ S5-20"
+  "over": "فلاش ١ث في S7-02 + بديل كامل الكادر لـ S5-20",
+  "place": {
+   "shot": "S7-02",
+   "at": 0.25,
+   "mode": "insert",
+   "dur": 1.0
+  }
  },
  "MG-V5": {
   "list": "MG-V5",
@@ -266,7 +400,12 @@
     "hud_sweep"
    ]
   ],
-  "over": "جسر بين S5-11 (البردية) وشبكة الأوردة — تحت جملة الملك S5-22"
+  "over": "جسر بين S5-11 (البردية) وشبكة الأوردة — تحت جملة الملك S5-22",
+  "place": {
+   "shot": "S5-22",
+   "at": "start",
+   "mode": "overlay"
+  }
  },
  "MG-S1": {
   "list": "MG-S1",
@@ -287,7 +426,12 @@
     "gold_sparkle"
    ]
   ],
-  "over": "فوق S6-06 تحت صوت S6-04"
+  "over": "فوق S6-06 تحت صوت S6-04",
+  "place": {
+   "shot": "S6-04",
+   "at": 0.05,
+   "mode": "insert"
+  }
  },
  "MG-S0": {
   "list": "MG-S0",
@@ -308,7 +452,12 @@
     "pin_drop"
    ]
   ],
-  "over": "S6-09 (قوس الشمس) ⇐ S6-10 (الخريطة)"
+  "over": "S6-09 (قوس الشمس) ⇐ S6-10 (الخريطة)",
+  "place": {
+   "shot": "S6-09",
+   "at": 0.3,
+   "mode": "overlay"
+  }
  },
  "MG-S2": {
   "list": "MG-S2",
@@ -327,7 +476,12 @@
     "hud_click"
    ]
   ],
-  "over": "النصف الثاني من S6-14"
+  "over": "النصف الثاني من S6-14",
+  "place": {
+   "shot": "S6-14",
+   "at": "half",
+   "mode": "insert"
+  }
  },
  "MG-S3": {
   "list": "MG-S3",
@@ -351,7 +505,12 @@
     "motor_start"
    ]
   ],
-  "over": "S6-15"
+  "over": "S6-15",
+  "place": {
+   "shot": "S6-15",
+   "at": 0.12,
+   "mode": "insert"
+  }
  },
  "MG-S4": {
   "list": "MG-S4",
@@ -383,7 +542,12 @@
     "motor"
    ]
   ],
-  "over": "S6-16"
+  "over": "S6-16",
+  "place": {
+   "shot": "S6-16",
+   "at": 0.12,
+   "mode": "insert"
+  }
  },
  "MG-S5": {
   "list": "MG-S5",
@@ -415,7 +579,12 @@
     "relay_click"
    ]
   ],
-  "over": "S6-17"
+  "over": "S6-17",
+  "place": {
+   "shot": "S6-17",
+   "at": 0.12,
+   "mode": "insert"
+  }
  },
  "MG-S6": {
   "list": "MG-S6",
@@ -450,7 +619,12 @@
     "sparkle"
    ]
   ],
-  "over": "S6-18"
+  "over": "S6-18",
+  "place": {
+   "shot": "S6-18",
+   "at": 0.08,
+   "mode": "insert"
+  }
  },
  "MG-K1": {
   "list": "MG-K1",
@@ -471,7 +645,12 @@
     "pin_drop"
    ]
   ],
-  "over": "S8-03 (داخل اللقطة الجوية)"
+  "over": "S8-03 (داخل اللقطة الجوية)",
+  "place": {
+   "shot": "S8-03",
+   "at": "start",
+   "mode": "insert"
+  }
  },
  "MG-K2": {
   "list": "MG-K2",
@@ -500,7 +679,12 @@
     "hud_click"
    ]
   ],
-  "over": "S8-15 ⇐ S8-16 (الشارات مع كل كلمة)"
+  "over": "S8-15 ⇐ S8-16 (الشارات مع كل كلمة)",
+  "place": {
+   "shot": "S8-15",
+   "at": "start",
+   "mode": "overlay"
+  }
  },
  "MG-K3": {
   "list": "MG-K3",
@@ -512,7 +696,13 @@
   ],
   "plate": "S8-13",
   "sfx": [],
-  "over": "S8-13 — داخل الإطارين (الكاميرا ثابتة)"
+  "over": "S8-13 — داخل الإطارين (الكاميرا ثابتة)",
+  "place": {
+   "shot": "S8-13",
+   "at": "start",
+   "mode": "overlay",
+   "fit": true
+  }
  },
  "MG-E1": {
   "list": "MG-E1",
@@ -529,7 +719,11 @@
     "music_only"
    ]
   ],
-  "over": "بعد S8-28 — على الموسيقى فقط"
+  "over": "بعد S8-28 — على الموسيقى فقط",
+  "place": {
+   "shot": "S8-28",
+   "mode": "append"
+  }
  },
  "MG-E2": {
   "list": "MG-E2",
@@ -548,6 +742,9 @@
     "shimmer"
    ]
   ],
-  "over": "النهاية"
+  "over": "النهاية",
+  "place": {
+   "mode": "end"
+  }
  }
 }
