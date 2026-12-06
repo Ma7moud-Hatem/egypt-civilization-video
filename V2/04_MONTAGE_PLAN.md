@@ -37,7 +37,7 @@
 | ffmpeg (قص، تسريع، `lut3d`، `xfade`، `sidechaincompress`، `loudnorm`، `silencedetect`، `vectorscope`) | ✅ متاحة |
 | Remotion + Chromium (موشن جرافيك وتايملاين بالكود) | ✅ تُثبَّت من npm · المتصفح موجود |
 | الخطوط العربية: El Messiri · Reem Kufi · Aref Ruqaa · Noto Kufi Arabic · Amiri (`@fontsource`) | ✅ من npm |
-| Whisper عربي (faster-whisper large-v3) للفحص والتوقيت بالكلمة | ⚠️ ملفات النموذج محجوبة من الشبكة — راجع `05_NEEDS.md` |
+| Whisper عربي (faster-whisper large-v3) للفحص والتوقيت بالكلمة | ✅ يعمل في بيئة السحابة `egypt-civilization-video` (تسمح بـ huggingface.co). مُختبَر على جمل منطوقة صناعيًا: التقط كل الأخطاء المزروعة |
 | Demucs (فصل الكلام عن ضوضاء فلو) — اختياري | ⚠️ ملفات النموذج محجوبة — بديل: فلاتر ffmpeg |
 | جسيمات ذهبية · تسريبات ضوء · حبيبات فيلم · أشعة ضوئية | ✅ تُولَّد بالكود (لا تحتاج ملفات) |
 
@@ -51,11 +51,13 @@ python3 tools/v2/edit/cut.py all 03_assets/clips_v2 --prores      # النهائ
 | الملف | يفعل | يُخرج |
 |---|---|---|
 | `cut.py qc · edl` | الفحص وقائمة القص (qc.py + trim.py أعلاه) | `V2/edit/qc_report.md` · `EDL.json` |
+| `qc_lang.py` (`cut.py lang`) | تفريغ كل جملة بـ Whisper **بلا تلقين النص** ثم مقارنة كلمة بكلمة مع النص المشكول بعد التطبيع ⇒ ✅ / 🟡 كلمات متشابهة حرفيًا (اسمعوها) / ❌ ناقصة أو زائدة أو مختلفة. ~١٥ دقيقة لكل الجمل. يقبل تفريغات جاهزة `--transcripts DIR` | `lang_report.md` · `transcripts/` |
 | `grade.py` | مطابقة LAB مع مرجع المكان + مظهر المشهد في LUT واحد لكل مقطع. يُغيَّر مرجع مكان من `V2/edit/grade_refs.json` | `edit_cache/luts/*.cube` · `grade_report.md` · `--sheet` قبل/بعد |
 | `timeline.py` | الافتتاحية §٤ ثانية بثانية · J-cut بـ٨ إطارات · ٤ إطارات بين الجمل · دفع ١٠٤٪ · Punch-in ١١٥٪ · اللقطات المغطاة · الموشن في أماكنه (`mg_meta.json` ← `place`) · الموسيقى والأسرّة والمؤثرات · حذف الاحتياطي آليًا إن تجاوزت ٩:٥٠ (أو `V2/edit/timeline_overrides.json`) | `timeline.json` · `timeline_report.md` |
 | `picture.py` | قص + تسريع + LUT + دفع ناعم + هالة + حبيبات + تظليل · ثم الموشن والومضات الذهبية | `edit_cache/picture.mp4` |
 | `mix.py` | سلسلة ثابتة لكل شخصية · صدى الملك · أسرّة · موسيقى بتداخل وخفض −٩dB · مؤثرات · −١٤ LUFS / −١ dBTP | `edit_cache/mix.wav` + الطبقات منفصلة · `mix_report.md` |
 | `master.py` | H.264 1080p24 + نسخة مراجعة 720p + ProRes 422 HQ · بوابات §٩ الآلية · صفحات الوجوه | `05_edit/v2/` · `gates.md` · `faces/` |
+| `sfx_synth.py` | بدائل مولَّدة بالكود لكل المؤثرات الـ٣٧ (whoosh · بريق · أجراس · BRAAM · نقرات HUD · محرك · رش · حوافر…) — يستخدمها المكساج فقط لما لا يوجد له ملف حقيقي | `edit_cache/sfx_synth/` |
 | `fake_clips.py` | ١٣٩ مقطعًا مزيفًا لاختبار الخط كاملًا قبل وصول مقاطع فلو (`EDIT_OUT=…` يمنع الكتابة في `V2/edit`) | — |
 
 ---

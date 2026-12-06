@@ -7,12 +7,13 @@
   python3 tools/v2/edit/cut.py rough CLIPS_DIR OUT.mp4    ← نسخة أولى بالترتيب: قص + تسريع ×١٫٠٧ + توحيد الصوت
 
 الخط الكامل (04_MONTAGE_PLAN.md §٢–٩):
+  python3 tools/v2/edit/cut.py lang     CLIPS_DIR          ← فحص النطق بـ Whisper (كل جملة = النص المشكول؟) ⇒ V2/edit/lang_report.md
   python3 tools/v2/edit/cut.py grade    CLIPS_DIR [--sheet] ← LUT لكل مقطع (مطابقة لون + مظهر المشهد)
   python3 tools/v2/edit/cut.py timeline CLIPS_DIR         ← التايملاين الكامل ⇒ V2/edit/timeline.json + timeline_report.md
   python3 tools/v2/edit/cut.py picture  [--scale 0.5]     ← الصورة (قص · تسريع · LUT · دفع · تشطيب · موشن · ومضات)
   python3 tools/v2/edit/cut.py mix                        ← المكساج (حوار · أسرّة · موسيقى بخفض آلي · مؤثرات · −١٤ LUFS)
   python3 tools/v2/edit/cut.py master   [--scale 0.5] [--prores] ← الملفات النهائية + V2/edit/gates.md + صفحات الوجوه
-  python3 tools/v2/edit/cut.py all      CLIPS_DIR [--scale 0.5]  ← كل ما سبق بالترتيب
+  python3 tools/v2/edit/cut.py all      CLIPS_DIR [--scale 0.5] [--lang]  ← كل ما سبق بالترتيب (--lang يضيف فحص النطق، ~١٥ د)
 
 أسماء المقاطع: رقم اللقطة (S5-07.mp4). يقبل أيضًا S5-07_t2.mp4 أو s5-07 أي حالة أحرف؛ الأفضلية للاسم المطابق تمامًا.
 """
@@ -209,7 +210,7 @@ def stage(name, *argv):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] not in ('qc', 'edl', 'rough', 'grade', 'timeline', 'picture', 'mix', 'master', 'all'):
+    if not a or a[0] not in ('qc', 'edl', 'rough', 'lang', 'grade', 'timeline', 'picture', 'mix', 'master', 'all'):
         print(__doc__); sys.exit(1)
     cmd, rest = a[0], a[1:]
     flags = [x for x in rest if x.startswith('--')]
@@ -217,10 +218,14 @@ if __name__ == '__main__':
     if cmd in ('qc', 'edl', 'rough'):
         d = rest[0]
         {'qc': lambda: qc(d), 'edl': lambda: edl(d), 'rough': lambda: rough(d, rest[1])}[cmd]()
+    elif cmd == 'lang':
+        stage('qc_lang', *rest)
     elif cmd != 'all':
         stage(cmd, *rest)
     else:
         d = rest[0]
+        if '--lang' in flags:
+            stage('qc_lang', d)
         stage('grade', d)
         stage('timeline', d)
         stage('picture', *scale)

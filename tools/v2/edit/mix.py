@@ -289,7 +289,7 @@ def main():
     for name, x in [('dialogue', dlg), ('beds', beds), ('music', mus), ('sfx', fx)]:
         write_wav(os.path.join(stems, f'{name}.wav'), x)
     out = os.path.join(CACHE, 'mix.wav')
-    m = loudnorm2(raw, out, -14, tp=-1.0, lra=11)
+    m = loudnorm2(raw, out, -14, tp=-2.0, lra=11)   # −٢ لا −١: هامش لترميز AAC الذي يرفع الذروة الحقيقية
     report(T, rep, m)
     print(f"✓ المكساج ⇒ {os.path.relpath(out)} (قبل التطبيع {m['input_i']} LUFS) · مؤثرات: {rep['sfx_ok']} موضوعة، "
           f"{len(rep['sfx_synth'])} مولَّدًا مؤقتًا، {len(rep['sfx_missing'])} ناقصًا · موسيقى مؤقتة: {sorted(set(rep['music_pad']))}")

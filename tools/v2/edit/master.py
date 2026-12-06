@@ -131,6 +131,21 @@ def faces(T):
     return made
 
 
+def lang_row(row):
+    """البوابة ١ (اللغة) من تقرير qc_lang.py إن وُجد."""
+    import csv
+    p = os.path.join(OUTDIR, 'lang_report.csv')
+    if not os.path.exists(p):
+        return '| ⬜ | النطق = النص المشكول (Whisper) | لم يُشغَّل — `cut.py lang CLIPS_DIR` |'
+    with open(p, encoding='utf-8-sig') as f:
+        rows = list(csv.DictReader(f))
+    n = {k: sum(r['status'] == k for r in rows) for k in ('ok', 'minor', 'redo', 'missing')}
+    bad = [r['id'] for r in rows if r['status'] == 'redo']
+    return row(not bad and not n['missing'], 'النطق = النص المشكول (Whisper)',
+               f"✅ {n['ok']} · 🟡 {n['minor']} (اسمعوها) · ❌ {n['redo']}" + (f" ({'، '.join(bad[:15])})" if bad else '')
+               + (f" · بلا تفريغ {n['missing']}" if n['missing'] else '') + ' — التفاصيل في `lang_report.md`')
+
+
 def main():
     a = sys.argv[1:]
     s = float(a[a.index('--scale') + 1]) if '--scale' in a else 1.0
@@ -145,6 +160,15 @@ def main():
 
     dur = probe_dur(main_out)
     lufs, tp = loudness(main_out)
+    if tp is not None and tp > -1.0:          # ترميز AAC رفع الذروة: خفض بسيط للصوت فقط (الصورة تُنسخ كما هي)
+        trim = -(tp + 1.15)
+        for o in [x for x in outs if x.endswith('.mp4')]:
+            tmp = o + '.tp.mp4'
+            sh(['ffmpeg', '-y', '-v', 'error', '-i', o, '-map', '0', '-c:v', 'copy', '-af', f'volume={trim:.2f}dB', '-c:a', 'aac',
+                '-b:a', '320k' if s == 1 else '192k', '-movflags', '+faststart', tmp], check=True)
+            os.replace(tmp, o)
+        print(f'الذروة {tp} dBTP بعد الترميز ⇒ خُفض الصوت {trim:.2f}dB')
+        lufs, tp = loudness(main_out)
     blk = black(main_out)
     sil = dialogue_silences(T, os.path.join(CACHE, 'stems', 'dialogue.wav'))
     fc = faces(T)
@@ -160,6 +184,7 @@ def main():
     G = ['# بوابات الجودة — يُولَّد آليًا', '',
          f"الملف: `{os.path.relpath(main_out, ROOT)}`" + (' (معاينة مصغرة)' if s != 1 else ''), '',
          '| | البوابة | النتيجة |', '|---|---|---|',
+         lang_row(row),
          row(dur <= MAX_DUR, 'المدة ≤ ٩:٥٠', mmss(dur)),
          row(lufs is not None and abs(lufs + 14) <= 0.5, 'المستوى −١٤ LUFS (±٠٫٥)', f'{lufs} LUFS'),
          row(tp is not None and tp <= -0.9, 'الذروة الحقيقية ≤ −١ dBTP', f'{tp} dBTP'),
@@ -170,7 +195,7 @@ def main():
          row(not drafts and not nomg, 'الموشن جرافيك نهائي', (f"مسودات: {'، '.join(drafts)}" if drafts else '') + (f" · غير مُصيَّر: {'، '.join(nomg)}" if nomg else '') or 'كله نهائي'),
          row('⚠️' not in mixrep, 'الموسيقى والأسرّة والمؤثرات حقيقية', 'راجع `mix_report.md`' if '⚠️' in mixrep or 'ناقصة' in mixrep else 'كلها'),
          '', '## مراجعة بشرية (لا تُفحص آليًا)', '',
-         '- [ ] **اللغة:** كل جملة مسموعة = النص المشكول حرفيًا (بسماعة).',
+         '- [ ] **اللغة:** كل جملة مسموعة = النص المشكول حرفيًا (بسماعة) — وخاصة 🟡 في `lang_report.md`.',
          '- [ ] **التزامن:** الشفاه مع الصوت في كل لقطة — بسرعة ١٠٠٪ و٥٠٪.',
          '- [ ] **الثبات:** صفحات الوجوه أدناه — أي وجه أو زي مختلف يُعاد توليده.',
          '- [ ] **الصورة:** لا نص من فلو، لا شعارات، لا تشوه أيدٍ.',
