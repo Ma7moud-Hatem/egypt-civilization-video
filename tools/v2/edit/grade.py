@@ -211,7 +211,7 @@ def grade(clips, sheet=False):
          '', '| اللقطة | المكان | المظهر | المرجع | التصحيح |', '|---|---|---|---|---|'] + [f'| {" | ".join(map(str, r))} |' for r in rows]
     with open(os.path.join(OUTDIR, 'grade_report.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
-    print(f'grade: {sum(1 for r in rows if r[4] != "ناقص")} LUT ⇒ {lut_dir} · تقرير ⇒ V2/edit/grade_report.md')
+    print(f'grade: {sum(1 for r in rows if r[4] != "ناقص")} LUT ⇒ {lut_dir} · تقرير ⇒ {os.path.join(OUTDIR, "grade_report.md")}')
     if sheet:
         sheets(clips, shots, lut_dir)
 

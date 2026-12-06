@@ -183,7 +183,7 @@ def main():
         f.write('\n'.join(G) + '\n')
     for o in outs:
         print('✓', os.path.relpath(o, ROOT))
-    print(f'gates: المدة {mmss(dur)} · {lufs} LUFS · {tp} dBTP · أسود {len(blk)} · صمت {len(sil or [])} ⇒ V2/edit/gates.md')
+    print(f'gates: المدة {mmss(dur)} · {lufs} LUFS · {tp} dBTP · أسود {len(blk)} · صمت {len(sil or [])} ⇒ {os.path.join(OUTDIR, "gates.md")}')
 
 
 if __name__ == '__main__':

@@ -154,8 +154,11 @@ def edl(clips):
             a = max(0.0, (d - use) / 2) if use < d else 0.0
             b = min(d, a + use)
             spd = 1.0
-        out.append(dict(id=s['id'], kind=s['kind'], file=p, src_in=round(a, 3), src_out=round(b, 3), speed=spd,
-                        dur=round((b - a) / spd, 3)))
+        ev = dict(id=s['id'], kind=s['kind'], file=p, src_in=round(a, 3), src_out=round(b, 3), speed=spd,
+                  dur=round((b - a) / spd, 3))
+        if spd != 1.0:      # حدود الكلام نفسه (لحساب الفاصل بين الجمل من الكلام إلى الكلام)
+            ev.update(speech_in=r['speech_start'], speech_out=r['speech_end'])
+        out.append(ev)
     with open(os.path.join(OUTDIR, 'EDL.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     tot = sum(e['dur'] for e in out)

@@ -95,6 +95,7 @@ def build(clips, write=True):
         cur = t
         its = []
         prev = None
+        speech_end = cur
         for s in shots:
             if s['scene'] == 0 or s['id'] in drop:
                 continue
@@ -107,18 +108,25 @@ def build(clips, write=True):
             it = dict(id=s['id'], scene=s['scene'], who=s.get('who'), talk=talk, file=p, setup=setups[s['id']],
                       cont=(s.get('start') or '').startswith('LAST:'))
             if talk:
+                head = tail = 0.0
                 if p and e.get('src_in') is not None:
                     it.update(src_in=e['src_in'], src_out=e['src_out'], speed=e.get('speed', SPEED))
                     dur = (e['src_out'] - e['src_in']) / it['speed']
+                    if e.get('speech_in') is not None:
+                        head = max(0.0, e['speech_in'] - e['src_in']) / it['speed']
+                        tail = max(0.0, e['src_out'] - e['speech_out']) / it['speed']
                 else:
                     dur = float(s['est_seconds'])
                     it.update(src_in=0.0, speed=SPEED)
-                it['a0'] = q(cur)
-                it['a1'] = q(cur + dur)
+                # الفاصل ٤ إطارات من نهاية الكلام إلى بداية الكلام (الهوامش الصامتة تتداخل تحت السرير)
+                a0 = speech_end + GAP - head if prev is not None and prev['talk'] else cur
+                it['a0'] = q(max(a0, prev['p0'] + 0.5) if prev is not None else a0)
+                it['a1'] = q(it['a0'] + dur)
                 j = 0.0
                 if prev is not None and not it['cont'] and (not prev['talk'] or prev.get('who') != it['who']):
                     j = JCUT
-                it['p0'] = q(cur + j)
+                it['p0'] = q(it['a0'] + j)
+                speech_end = it['a1'] - tail
                 cur = it['a1'] + GAP
             else:
                 d = float(s.get('use') or s.get('est_seconds') or 2.5)
@@ -312,7 +320,7 @@ def report(T, shots):
         L += ['', '## ملاحظات', ''] + [f'- {n}' for n in T['notes']]
     with open(os.path.join(OUTDIR, 'timeline_report.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
-    print(f"timeline: {mmss(T['duration'])} · {len(T['video'])} لقطة · {len(T['overlays'])} طبقة · {len(T['sfx'])} مؤثر ⇒ V2/edit/timeline.json")
+    print(f"timeline: {mmss(T['duration'])} · {len(T['video'])} لقطة · {len(T['overlays'])} طبقة · {len(T['sfx'])} مؤثر ⇒ {os.path.join(OUTDIR, "timeline.json")}")
 
 
 if __name__ == '__main__':
