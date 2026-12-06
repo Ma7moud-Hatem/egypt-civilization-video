@@ -2,7 +2,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame } from "remotion";
 import { C, F, FPS, H, W } from "../theme";
-import { TEXT } from "../config";
+import { SOLAR_PARTS, TEXT } from "../config";
 import { Grain, LightLeak, TechBg, Vignette } from "../lib/Fx";
 import { Brackets, Chip, HudTitle, Leader } from "../lib/Hud";
 import { arNum, clamp01, easeInOut, life, prog } from "../lib/anim";
@@ -205,7 +205,7 @@ export const S2: React.FC = () => {
         }}
       >
         {real ? (
-          <Img src={src("solar_guard_01.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <Img src={src("solar_guard_01.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 72%" }} />
         ) : (
           <svg width={860} height={640} style={{ background: "#0d1530" }}>
             <SolarRig x={-40} y={20} scale={0.94} brush={0.15 + 0.7 * prog(f, 0.6, 3.6, easeInOut)} frame={f} id="s2" />
@@ -322,11 +322,11 @@ export const S4: React.FC = () => {
   const ex = prog(f, 0.3, 1.3, easeInOut);
   const RX = 150, RY = 330, SC = 0.85;
   const parts: { k: keyof typeof PART_ANCHORS; t: string; latin?: boolean; lx: number; ly: number; a: number }[] = [
-    { k: "pipe", t: "مواسير رش المياه", lx: 1300, ly: 250, a: 1.0 },
-    { k: "railTop", t: "قطاعات V‑Slot", lx: 1300, ly: 380, a: 1.4 },
-    { k: "belt", t: "سير GT2 وبكرات", lx: 1300, ly: 510, a: 1.8 },
-    { k: "motor", t: "محرك DC · 77 RPM", lx: 1300, ly: 640, a: 2.2 },
-    { k: "brush", t: "الفرشاة", lx: 1300, ly: 770, a: 2.6 },
+    { k: "pipe", t: SOLAR_PARTS.s4.pipe, lx: 1300, ly: 250, a: 1.0 },
+    { k: "railTop", t: SOLAR_PARTS.s4.railTop, lx: 1300, ly: 380, a: 1.4 },
+    { k: "belt", t: SOLAR_PARTS.s4.belt, lx: 1300, ly: 510, a: 1.8 },
+    { k: "motor", t: SOLAR_PARTS.s4.motor, lx: 1300, ly: 640, a: 2.2 },
+    { k: "brush", t: SOLAR_PARTS.s4.brush, lx: 1300, ly: 770, a: 2.6 },
   ];
   return (
     <AbsoluteFill>
@@ -354,13 +354,13 @@ type Node = { id: string; x: number; y: number; w: number; t: string; sub?: stri
 export const S5: React.FC = () => {
   const f = useCurrentFrame();
   const N: Record<string, Node> = {
-    esp: { id: "esp", x: 960, y: 520, w: 300, t: "ESP32", sub: "المتحكم الدقيق" },
-    drv: { id: "drv", x: 520, y: 330, w: 260, t: "L298N", sub: "مشغل المحركات" },
-    mot: { id: "mot", x: 190, y: 330, w: 220, t: "DC Motor", sub: "77 RPM" },
-    lim: { id: "lim", x: 520, y: 720, w: 260, t: "Limit Switches", sub: "مفاتيح نهاية" },
-    cur: { id: "cur", x: 1400, y: 330, w: 280, t: "Current Sensor", sub: "مستشعر التيار" },
-    rel: { id: "rel", x: 1400, y: 720, w: 220, t: "Relay", sub: "ريلاي" },
-    pmp: { id: "pmp", x: 1730, y: 720, w: 200, t: "Pump", sub: "مضخة" },
+    esp: { id: "esp", x: 960, y: 520, w: 300, ...SOLAR_PARTS.s5.esp },
+    drv: { id: "drv", x: 520, y: 330, w: 260, ...SOLAR_PARTS.s5.drv },
+    mot: { id: "mot", x: 190, y: 330, w: 220, ...SOLAR_PARTS.s5.mot },
+    lim: { id: "lim", x: 520, y: 720, w: 260, ...SOLAR_PARTS.s5.lim },
+    cur: { id: "cur", x: 1400, y: 330, w: 280, ...SOLAR_PARTS.s5.cur },
+    rel: { id: "rel", x: 1400, y: 720, w: 220, ...SOLAR_PARTS.s5.rel },
+    pmp: { id: "pmp", x: 1730, y: 720, w: 200, ...SOLAR_PARTS.s5.pmp },
   };
   const links: [string, string, number][] = [
     ["esp", "drv", 0.9],

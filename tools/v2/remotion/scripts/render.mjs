@@ -37,7 +37,7 @@ const present = (n) => {
     const re = new RegExp("^" + n.replace(/\./g, "\\.").replace(/\*/g, ".*") + "$");
     return assets.real.some((f) => re.test(f));
   }
-  return assets.real.includes(n);
+  return assets.real.includes(n) || assets.projects.includes(n) || assets.projects.includes("projects/" + n);
 };
 const missing = (id) => (meta[id].needs || []).filter((n) => !present(n));
 const plateMissing = (id) => meta[id].plate && !assets.plates.includes(meta[id].plate + ".mp4");

@@ -57,3 +57,28 @@ export const PLACES_TEXT: Record<"gem" | "kosen", { title: string; sub: string }
   gem: { title: "المتحف المصري الكبير", sub: "الجيزة" },
   kosen: { title: "معهد كوزن المصري الياباني", sub: "العاشر من رمضان" },
 };
+
+/**
+ * أسماء قطع Solar Guard في MG-S4 (التفكيك) وMG-S5 (الإلكترونيات) — كتابة فقط، لا تُنطق.
+ * ⚠️ تنتظر تأكيد الفريق (V2/05_NEEDS.md): صورة النموذج الحقيقي shared/projects/solar_guard_01.jpg
+ * تُظهر Arduino Uno + منظم شحن PWM + ريلاي + شاشة LCD، بينما الخطة تقول ESP32 وL298N.
+ * إن كانت الصورة هي النسخة النهائية: esp ← { t: "Arduino Uno", sub: "المتحكم الدقيق" } وهكذا.
+ */
+export const SOLAR_PARTS = {
+  s4: {
+    pipe: "مواسير رش المياه",
+    railTop: "قطاعات V‑Slot",
+    belt: "سير GT2 وبكرات",
+    motor: "محرك DC · 77 RPM",
+    brush: "الفرشاة",
+  },
+  s5: {
+    esp: { t: "ESP32", sub: "المتحكم الدقيق" },
+    drv: { t: "L298N", sub: "مشغل المحركات" },
+    mot: { t: "DC Motor", sub: "77 RPM" },
+    lim: { t: "Limit Switches", sub: "مفاتيح نهاية" },
+    cur: { t: "Current Sensor", sub: "مستشعر التيار" },
+    rel: { t: "Relay", sub: "ريلاي" },
+    pmp: { t: "Pump", sub: "مضخة" },
+  },
+};

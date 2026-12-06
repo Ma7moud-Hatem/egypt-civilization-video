@@ -11,9 +11,16 @@ import { C, F } from "../theme";
 type Bucket = "real" | "montage" | "refs" | "plates" | "bg";
 const A = assets as Record<Bucket | "projects", string[]>;
 
+/** صور المشروعات (shared/projects) تُقبل أيضًا بالاسم المجرد: has("solar_guard_01.jpg"). */
+const inProjects = (name: string) => (A.projects ?? []).includes(name) || (A.projects ?? []).includes(`projects/${name}`);
 export const has = (name: string, bucket: Bucket = "real") =>
-  (A[bucket] ?? []).includes(name) || (bucket === "real" && (A.projects ?? []).includes(name));
-export const src = (name: string, bucket: Bucket = "real") => staticFile(`${bucket}/${name}`);
+  (A[bucket] ?? []).includes(name) || (bucket === "real" && inProjects(name));
+export const src = (name: string, bucket: Bucket = "real") =>
+  staticFile(
+    bucket === "real" && !(A.real ?? []).includes(name) && !name.startsWith("projects/") && inProjects(name)
+      ? `real/projects/${name}`
+      : `${bucket}/${name}`,
+  );
 export const list = (bucket: Bucket, re?: RegExp) => (A[bucket] ?? []).filter((f) => !re || re.test(f));
 /** أول اسم موجود من قائمة بدائل. */
 export const first = (names: string[], bucket: Bucket = "real") => names.find((n) => has(n, bucket)) ?? null;
