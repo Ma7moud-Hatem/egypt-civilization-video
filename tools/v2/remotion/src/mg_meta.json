@@ -1,0 +1,553 @@
+{
+ "MG-T1": {
+  "list": "MG-T1",
+  "group": "titles",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0.1,
+    "shimmer_rise"
+   ],
+   [
+    2.9,
+    "gold_sparkle"
+   ],
+   [
+    4.7,
+    "dust_whoosh"
+   ]
+  ],
+  "over": "S0-05 (البطيئة)"
+ },
+ "MG-T2": {
+  "list": "MG-T2",
+  "group": "titles",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0,
+    "braam"
+   ],
+   [
+    0,
+    "low_boom"
+   ],
+   [
+    2.0,
+    "dust_crumble"
+   ]
+  ],
+  "over": "S0-07 — الإطار ٠ على لمعة عيني القناع"
+ },
+ "MG-T3": {
+  "list": "MG-T3",
+  "group": "titles",
+  "alpha": true,
+  "needs": [
+   "kosen_logo.png"
+  ],
+  "sfx": [
+   [
+    0,
+    "gold_ring"
+   ],
+   [
+    1.6,
+    "shimmer"
+   ]
+  ],
+  "over": "بعد MG-T2 مباشرة (يكمل الغبار)"
+ },
+ "MG-P2": {
+  "list": "MG-P2",
+  "group": "titles",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0,
+    "gold_whoosh"
+   ],
+   [
+    1.0,
+    "shimmer"
+   ]
+  ],
+  "over": "S5-01 أول ٣ث"
+ },
+ "MG-L-hosts": {
+  "list": "MG-L",
+  "group": "people",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0.05,
+    "soft_swoosh"
+   ]
+  ],
+  "over": "أول ظهور مؤثر لخديجة وروضة"
+ },
+ "MG-L-vascu": {
+  "list": "MG-L",
+  "group": "people",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0.05,
+    "hud_click"
+   ]
+  ],
+  "over": "أول ظهور لمريم ورقية في المشهد ٥"
+ },
+ "MG-L-solar": {
+  "list": "MG-L",
+  "group": "people",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0.05,
+    "hud_click"
+   ]
+  ],
+  "over": "أول ظهور لأنس وفاطمة في المشهد ٦"
+ },
+ "MG-L-doctor": {
+  "list": "MG-L",
+  "group": "people",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0.05,
+    "soft_swoosh"
+   ]
+  ],
+  "over": "أول جملة للدكتور"
+ },
+ "MG-V1": {
+  "list": "MG-V1",
+  "group": "vascu",
+  "alpha": false,
+  "needs": [
+   "vascu_bot_01.jpg"
+  ],
+  "optional": [
+   "vascu_bot_02.jpg",
+   "vascu_bot_03.jpg"
+  ],
+  "sfx": [
+   [
+    0,
+    "hud_glitch"
+   ],
+   [
+    0.6,
+    "scan_beep"
+   ],
+   [
+    1.6,
+    "hud_click"
+   ]
+  ],
+  "over": "النصف الثاني من S5-16"
+ },
+ "MG-V2": {
+  "list": "MG-V2",
+  "group": "vascu",
+  "alpha": false,
+  "needs": [],
+  "sfx": [
+   [
+    0,
+    "hud_glitch"
+   ],
+   [
+    1.2,
+    "ir_hum"
+   ],
+   [
+    3.4,
+    "scan_beep"
+   ]
+  ],
+  "over": "معظم S5-18"
+ },
+ "MG-V3": {
+  "list": "MG-V3",
+  "group": "vascu",
+  "alpha": false,
+  "needs": [
+   "vascu_camera_raw.jpg"
+  ],
+  "sfx": [
+   [
+    0,
+    "hud_glitch"
+   ],
+   [
+    0.9,
+    "hud_click"
+   ],
+   [
+    1.9,
+    "hud_click"
+   ],
+   [
+    2.9,
+    "hud_click"
+   ],
+   [
+    3.8,
+    "success_chime"
+   ]
+  ],
+  "over": "النصف الثاني من S5-19"
+ },
+ "MG-V4": {
+  "list": "MG-V4",
+  "group": "vascu",
+  "alpha": true,
+  "needs": [
+   "vascu_bot_demo.mp4"
+  ],
+  "optional": [
+   "vascu_screen.png"
+  ],
+  "plate": "S5-20",
+  "sfx": [
+   [
+    0.2,
+    "hud_glitch"
+   ],
+   [
+    3.0,
+    "success_chime"
+   ]
+  ],
+  "over": "S5-20 — يركَّب على الشاشة الجانبية (corner pin)"
+ },
+ "MG-V4-flat": {
+  "list": "MG-V4",
+  "group": "vascu",
+  "alpha": false,
+  "needs": [
+   "vascu_bot_demo.mp4"
+  ],
+  "sfx": [
+   [
+    0.2,
+    "hud_glitch"
+   ],
+   [
+    3.0,
+    "success_chime"
+   ]
+  ],
+  "over": "فلاش ١ث في S7-02 + بديل كامل الكادر لـ S5-20"
+ },
+ "MG-V5": {
+  "list": "MG-V5",
+  "group": "vascu",
+  "alpha": true,
+  "needs": [],
+  "plate": "S5-11",
+  "sfx": [
+   [
+    0.3,
+    "magic_glow"
+   ],
+   [
+    1.2,
+    "hud_sweep"
+   ]
+  ],
+  "over": "جسر بين S5-11 (البردية) وشبكة الأوردة — تحت جملة الملك S5-22"
+ },
+ "MG-S1": {
+  "list": "MG-S1",
+  "group": "solar",
+  "alpha": false,
+  "needs": [],
+  "sfx": [
+   [
+    0.2,
+    "stone_rumble"
+   ],
+   [
+    1.0,
+    "sun_beam"
+   ],
+   [
+    3.0,
+    "gold_sparkle"
+   ]
+  ],
+  "over": "فوق S6-06 تحت صوت S6-04"
+ },
+ "MG-S0": {
+  "list": "MG-S0",
+  "group": "solar",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0.1,
+    "sun_swell"
+   ],
+   [
+    2.0,
+    "map_whoosh"
+   ],
+   [
+    3.0,
+    "pin_drop"
+   ]
+  ],
+  "over": "S6-09 (قوس الشمس) ⇐ S6-10 (الخريطة)"
+ },
+ "MG-S2": {
+  "list": "MG-S2",
+  "group": "solar",
+  "alpha": false,
+  "needs": [
+   "solar_guard_01.jpg"
+  ],
+  "sfx": [
+   [
+    0,
+    "sun_flare"
+   ],
+   [
+    0.8,
+    "hud_click"
+   ]
+  ],
+  "over": "النصف الثاني من S6-14"
+ },
+ "MG-S3": {
+  "list": "MG-S3",
+  "group": "solar",
+  "alpha": false,
+  "needs": [],
+  "optional": [
+   "solar_current.png"
+  ],
+  "sfx": [
+   [
+    0.2,
+    "dust_wind"
+   ],
+   [
+    2.6,
+    "alert_beep"
+   ],
+   [
+    3.6,
+    "motor_start"
+   ]
+  ],
+  "over": "S6-15"
+ },
+ "MG-S4": {
+  "list": "MG-S4",
+  "group": "solar",
+  "alpha": false,
+  "needs": [],
+  "optional": [
+   "solar_guard_rails.jpg"
+  ],
+  "sfx": [
+   [
+    0.2,
+    "mech_whoosh"
+   ],
+   [
+    1.0,
+    "hud_click"
+   ],
+   [
+    1.8,
+    "hud_click"
+   ],
+   [
+    2.6,
+    "hud_click"
+   ],
+   [
+    3.4,
+    "motor"
+   ]
+  ],
+  "over": "S6-16"
+ },
+ "MG-S5": {
+  "list": "MG-S5",
+  "group": "solar",
+  "alpha": false,
+  "needs": [],
+  "optional": [
+   "solar_guard_board.jpg"
+  ],
+  "sfx": [
+   [
+    0.2,
+    "hud_glitch"
+   ],
+   [
+    0.9,
+    "data_blip"
+   ],
+   [
+    1.7,
+    "data_blip"
+   ],
+   [
+    2.5,
+    "data_blip"
+   ],
+   [
+    3.3,
+    "relay_click"
+   ]
+  ],
+  "over": "S6-17"
+ },
+ "MG-S6": {
+  "list": "MG-S6",
+  "group": "solar",
+  "alpha": false,
+  "needs": [
+   "solar_guard_brush.mp4",
+   "solar_guard_spray.mp4"
+  ],
+  "optional": [
+   "solar_guard_app.mp4"
+  ],
+  "sfx": [
+   [
+    0.6,
+    "ui_tap"
+   ],
+   [
+    0.7,
+    "motor"
+   ],
+   [
+    2.2,
+    "ui_tap"
+   ],
+   [
+    2.3,
+    "water_spray"
+   ],
+   [
+    3.5,
+    "sparkle"
+   ]
+  ],
+  "over": "S6-18"
+ },
+ "MG-K1": {
+  "list": "MG-K1",
+  "group": "kosen",
+  "alpha": false,
+  "needs": [],
+  "sfx": [
+   [
+    0,
+    "map_whoosh"
+   ],
+   [
+    0.4,
+    "hooves"
+   ],
+   [
+    2.4,
+    "pin_drop"
+   ]
+  ],
+  "over": "S8-03 (داخل اللقطة الجوية)"
+ },
+ "MG-K2": {
+  "list": "MG-K2",
+  "group": "kosen",
+  "alpha": true,
+  "needs": [],
+  "sfx": [
+   [
+    0.6,
+    "hud_click"
+   ],
+   [
+    1.6,
+    "hud_click"
+   ],
+   [
+    2.6,
+    "hud_click"
+   ],
+   [
+    3.7,
+    "hud_click"
+   ],
+   [
+    4.6,
+    "hud_click"
+   ]
+  ],
+  "over": "S8-15 ⇐ S8-16 (الشارات مع كل كلمة)"
+ },
+ "MG-K3": {
+  "list": "MG-K3",
+  "group": "kosen",
+  "alpha": true,
+  "needs": [
+   "portrait_eg.jpg",
+   "portrait_jp.jpg"
+  ],
+  "plate": "S8-13",
+  "sfx": [],
+  "over": "S8-13 — داخل الإطارين (الكاميرا ثابتة)"
+ },
+ "MG-E1": {
+  "list": "MG-E1",
+  "group": "ending",
+  "alpha": false,
+  "needs": [],
+  "optional": [
+   "shared/montage/*.jpg",
+   "kosen_extra_*.jpg"
+  ],
+  "sfx": [
+   [
+    0,
+    "music_only"
+   ]
+  ],
+  "over": "بعد S8-28 — على الموسيقى فقط"
+ },
+ "MG-E2": {
+  "list": "MG-E2",
+  "group": "ending",
+  "alpha": false,
+  "needs": [
+   "kosen_logo.png"
+  ],
+  "sfx": [
+   [
+    0,
+    "gold_ring"
+   ],
+   [
+    0.4,
+    "shimmer"
+   ]
+  ],
+  "over": "النهاية"
+ }
+}

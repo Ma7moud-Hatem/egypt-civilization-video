@@ -1,0 +1,403 @@
+{
+ "MG-T1": {
+  "over": "S0-05 (البطيئة)",
+  "sfx": [
+   [
+    0.1,
+    "shimmer_rise"
+   ],
+   [
+    2.9,
+    "gold_sparkle"
+   ],
+   [
+    4.7,
+    "dust_whoosh"
+   ]
+  ]
+ },
+ "MG-T2": {
+  "over": "S0-07 — الإطار ٠ على لمعة عيني القناع",
+  "sfx": [
+   [
+    0,
+    "braam"
+   ],
+   [
+    0,
+    "low_boom"
+   ],
+   [
+    2,
+    "dust_crumble"
+   ]
+  ]
+ },
+ "MG-T3": {
+  "over": "بعد MG-T2 مباشرة (يكمل الغبار)",
+  "sfx": [
+   [
+    0,
+    "gold_ring"
+   ],
+   [
+    1.6,
+    "shimmer"
+   ]
+  ]
+ },
+ "MG-P2": {
+  "over": "S5-01 أول ٣ث",
+  "sfx": [
+   [
+    0,
+    "gold_whoosh"
+   ],
+   [
+    1,
+    "shimmer"
+   ]
+  ]
+ },
+ "MG-L-hosts": {
+  "over": "أول ظهور مؤثر لخديجة وروضة",
+  "sfx": [
+   [
+    0.05,
+    "soft_swoosh"
+   ]
+  ]
+ },
+ "MG-L-vascu": {
+  "over": "أول ظهور لمريم ورقية في المشهد ٥",
+  "sfx": [
+   [
+    0.05,
+    "hud_click"
+   ]
+  ]
+ },
+ "MG-L-solar": {
+  "over": "أول ظهور لأنس وفاطمة في المشهد ٦",
+  "sfx": [
+   [
+    0.05,
+    "hud_click"
+   ]
+  ]
+ },
+ "MG-L-doctor": {
+  "over": "أول جملة للدكتور",
+  "sfx": [
+   [
+    0.05,
+    "soft_swoosh"
+   ]
+  ]
+ },
+ "MG-V1": {
+  "over": "النصف الثاني من S5-16",
+  "sfx": [
+   [
+    0,
+    "hud_glitch"
+   ],
+   [
+    0.6,
+    "scan_beep"
+   ],
+   [
+    1.6,
+    "hud_click"
+   ]
+  ]
+ },
+ "MG-V2": {
+  "over": "معظم S5-18",
+  "sfx": [
+   [
+    0,
+    "hud_glitch"
+   ],
+   [
+    1.2,
+    "ir_hum"
+   ],
+   [
+    3.4,
+    "scan_beep"
+   ]
+  ]
+ },
+ "MG-V3": {
+  "over": "النصف الثاني من S5-19",
+  "sfx": [
+   [
+    0,
+    "hud_glitch"
+   ],
+   [
+    0.9,
+    "hud_click"
+   ],
+   [
+    1.9,
+    "hud_click"
+   ],
+   [
+    2.9,
+    "hud_click"
+   ],
+   [
+    3.8,
+    "success_chime"
+   ]
+  ]
+ },
+ "MG-V4": {
+  "over": "S5-20 — يركَّب على الشاشة الجانبية (corner pin)",
+  "sfx": [
+   [
+    0.2,
+    "hud_glitch"
+   ],
+   [
+    3,
+    "success_chime"
+   ]
+  ]
+ },
+ "MG-V4-flat": {
+  "over": "فلاش ١ث في S7-02 + بديل كامل الكادر لـ S5-20",
+  "sfx": [
+   [
+    0.2,
+    "hud_glitch"
+   ],
+   [
+    3,
+    "success_chime"
+   ]
+  ]
+ },
+ "MG-V5": {
+  "over": "جسر بين S5-11 (البردية) وشبكة الأوردة — تحت جملة الملك S5-22",
+  "sfx": [
+   [
+    0.3,
+    "magic_glow"
+   ],
+   [
+    1.2,
+    "hud_sweep"
+   ]
+  ]
+ },
+ "MG-S1": {
+  "over": "فوق S6-06 تحت صوت S6-04",
+  "sfx": [
+   [
+    0.2,
+    "stone_rumble"
+   ],
+   [
+    1,
+    "sun_beam"
+   ],
+   [
+    3,
+    "gold_sparkle"
+   ]
+  ]
+ },
+ "MG-S0": {
+  "over": "S6-09 (قوس الشمس) ⇐ S6-10 (الخريطة)",
+  "sfx": [
+   [
+    0.1,
+    "sun_swell"
+   ],
+   [
+    2,
+    "map_whoosh"
+   ],
+   [
+    3,
+    "pin_drop"
+   ]
+  ]
+ },
+ "MG-S2": {
+  "over": "النصف الثاني من S6-14",
+  "sfx": [
+   [
+    0,
+    "sun_flare"
+   ],
+   [
+    0.8,
+    "hud_click"
+   ]
+  ]
+ },
+ "MG-S3": {
+  "over": "S6-15",
+  "sfx": [
+   [
+    0.2,
+    "dust_wind"
+   ],
+   [
+    2.6,
+    "alert_beep"
+   ],
+   [
+    3.6,
+    "motor_start"
+   ]
+  ]
+ },
+ "MG-S4": {
+  "over": "S6-16",
+  "sfx": [
+   [
+    0.2,
+    "mech_whoosh"
+   ],
+   [
+    1,
+    "hud_click"
+   ],
+   [
+    1.8,
+    "hud_click"
+   ],
+   [
+    2.6,
+    "hud_click"
+   ],
+   [
+    3.4,
+    "motor"
+   ]
+  ]
+ },
+ "MG-S5": {
+  "over": "S6-17",
+  "sfx": [
+   [
+    0.2,
+    "hud_glitch"
+   ],
+   [
+    0.9,
+    "data_blip"
+   ],
+   [
+    1.7,
+    "data_blip"
+   ],
+   [
+    2.5,
+    "data_blip"
+   ],
+   [
+    3.3,
+    "relay_click"
+   ]
+  ]
+ },
+ "MG-S6": {
+  "over": "S6-18",
+  "sfx": [
+   [
+    0.6,
+    "ui_tap"
+   ],
+   [
+    0.7,
+    "motor"
+   ],
+   [
+    2.2,
+    "ui_tap"
+   ],
+   [
+    2.3,
+    "water_spray"
+   ],
+   [
+    3.5,
+    "sparkle"
+   ]
+  ]
+ },
+ "MG-K1": {
+  "over": "S8-03 (داخل اللقطة الجوية)",
+  "sfx": [
+   [
+    0,
+    "map_whoosh"
+   ],
+   [
+    0.4,
+    "hooves"
+   ],
+   [
+    2.4,
+    "pin_drop"
+   ]
+  ]
+ },
+ "MG-K2": {
+  "over": "S8-15 ⇐ S8-16 (الشارات مع كل كلمة)",
+  "sfx": [
+   [
+    0.6,
+    "hud_click"
+   ],
+   [
+    1.6,
+    "hud_click"
+   ],
+   [
+    2.6,
+    "hud_click"
+   ],
+   [
+    3.7,
+    "hud_click"
+   ],
+   [
+    4.6,
+    "hud_click"
+   ]
+  ]
+ },
+ "MG-K3": {
+  "over": "S8-13 — داخل الإطارين (الكاميرا ثابتة)",
+  "sfx": []
+ },
+ "MG-E1": {
+  "over": "بعد S8-28 — على الموسيقى فقط",
+  "sfx": [
+   [
+    0,
+    "music_only"
+   ]
+  ]
+ },
+ "MG-E2": {
+  "over": "النهاية",
+  "sfx": [
+   [
+    0,
+    "gold_ring"
+   ],
+   [
+    0.4,
+    "shimmer"
+   ]
+  ]
+ }
+}

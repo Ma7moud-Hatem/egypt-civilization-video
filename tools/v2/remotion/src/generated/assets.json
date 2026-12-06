@@ -1,0 +1,34 @@
+{
+ "real": [],
+ "projects": [
+  "projects/vasco_bot_poster.jpg"
+ ],
+ "montage": [],
+ "refs": [
+  "anas.jpg",
+  "doctor.jpg",
+  "engineer.jpg",
+  "fatma.jpg",
+  "khadija.jpg",
+  "king.jpg",
+  "mariam.jpg",
+  "rawda.jpg",
+  "ruqaya.jpg"
+ ],
+ "bg": [
+  "BG-01.jpeg",
+  "BG-02.jpeg",
+  "BG-03.jpeg",
+  "BG-04.jpeg",
+  "BG-05.jpeg",
+  "BG-06.jpeg",
+  "BG-07.jpeg",
+  "BG-08.jpeg",
+  "BG-09.jpeg",
+  "BG-12.jpeg",
+  "BG-13.jpeg",
+  "BG-14.jpeg",
+  "BG-15.jpeg"
+ ],
+ "plates": []
+}

@@ -10,6 +10,8 @@
 
 كل ملفات V2 تُولَّد من `tools/v2/story.py` بالأمر `python3 tools/v2/build.py`.
 
+**الموشن جرافيك** (٢٢ عنصرًا): [`tools/v2/remotion/`](tools/v2/remotion/README.md) ← `node tools/v2/remotion/scripts/render.mjs`، وما ينقصه في [`V2/edit/MG_STATUS.md`](V2/edit/MG_STATUS.md).
+
 > النسخة الأولى (`production/`، `01_script/`، `02_prompts/`، `tools/story.py`) باقية للرجوع إليها فقط — **لا تنفذوا منها**.
 
 ## المجلدات
@@ -26,7 +28,7 @@
 | `shared/` | الشخصيات والخلفيات والمراجع الحقيقية وصور المشروعات |
 | `claude-skills/` | مهارات Claude Code الأربع للمشروع |
 | `source/` | المسرحية الأصلية (PDF ونص)، ووصف المشروعات `PROJECTS.md` |
-| `tools/` | `v2/story.py` + `v2/build.py` (النسخة الثانية) · `story.py` + `build.py` (النسخة الأولى) |
+| `tools/` | `v2/story.py` + `v2/build.py` (النسخة الثانية) · `v2/remotion/` (الموشن جرافيك) · `v2/edit/cut.py` (المونتاج) · `story.py` + `build.py` (النسخة الأولى) |
 
 ## على جهاز جديد
 

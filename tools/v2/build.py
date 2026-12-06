@@ -694,6 +694,7 @@ for p in PEOPLE:
 # ---------- 04a_MG_LIST.md
 L = ['# ٠٤أ — قائمة الموشن جرافيك (Remotion)', '',
      'كل العناصر تُبنى في `tools/v2/remotion/` بلغة تصميم واحدة (راجع `04_MONTAGE_PLAN.md` §٦). المواد الحقيقية المطلوبة في العمود الأخير — تفاصيلها في `05_NEEDS.md`.', '',
+     '> ✅ **مبنية كلها** في [`tools/v2/remotion/`](../tools/v2/remotion/README.md). الحالة الحالية (ما ينقصه مادة حقيقية): [`edit/MG_STATUS.md`](edit/MG_STATUS.md) · التصيير: `node tools/v2/remotion/scripts/render.mjs`', '',
      '| الرمز | فوق | المدة | الوصف | مواد مطلوبة |', '|---|---|---|---|---|']
 for m in MG:
     L.append(f"| {m['id']} | {m['at']} | {ar(m['dur'])}ث | {m['what']} | {m['assets']} |")

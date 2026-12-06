@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+.env
+out
+build
+# نسخ المواد الحقيقية تُنسخ آليًا من shared/ (لا تُرفع مرتين)
+public/real
+public/montage
+public/refs
+public/bg
+public/plates
